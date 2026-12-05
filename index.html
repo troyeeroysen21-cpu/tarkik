@@ -1,0 +1,3589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Public Debate Forum</title>
+
+  <!-- Google Fonts: Cinzel (Roman Serif Title), Great Vibes & Dancing Script (Cursive Motto), Playfair Display (Editorial Headings), Inter (Clean UI & Tabular Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Dancing+Script:wght@500;600&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0B162C',
+            'navy-light': '#162442',
+            ice: '#D4E2E6',
+            'ice-soft': '#EBF3F5',
+            slatepdf: '#476670',
+            govteal: '#0E7490',
+            oppcrimson: '#BE123C',
+            dove: '#F8FAFC',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            roman: ['Cinzel', 'Georgia', 'serif'],
+            cursive: ['Great Vibes', 'Dancing Script', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #ffffff;
+      color: #0B162C;
+    }
+
+    .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .font-roman {
+      font-family: 'Cinzel', Georgia, serif;
+    }
+
+    .font-motto {
+      font-family: 'Great Vibes', 'Dancing Script', cursive;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Broad Navy Banner Bottom Stripe */
+    .pdf-header-banner {
+      background-color: #0B162C;
+      border-bottom: 8px solid #D4E2E6;
+    }
+
+    /* Smooth Hover Dropdowns with Zero Gap Flicker */
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .nav-dropdown-menu {
+      position: absolute;
+      left: 0;
+      top: 100%;
+      padding-top: 8px; /* Invisible hover bridge */
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .nav-dropdown:hover .nav-dropdown-menu,
+    .nav-dropdown.is-open .nav-dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .nav-dropdown.suppress-hover:hover .nav-dropdown-menu {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Active 4px Ice-Blue Bar Flush with Bottom of Navy Banner */
+    .nav-item-btn {
+      position: relative;
+      padding-bottom: 14px;
+      padding-top: 8px;
+    }
+
+    .nav-item-btn::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background-color: transparent;
+      transition: background-color 0.15s ease;
+    }
+
+    .nav-item-btn.is-active::after {
+      background-color: #D4E2E6;
+    }
+
+    .nav-item-btn:hover::after {
+      background-color: rgba(212, 226, 230, 0.45);
+    }
+
+    .nav-item-btn.is-active:hover::after {
+      background-color: #D4E2E6;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.16s ease-out forwards;
+    }
+
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateX(16px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .toast-anim {
+      animation: toastSlide 0.2s ease-out forwards;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f8fafc;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-navy antialiased selection:bg-ice selection:text-navy">
+
+  <!-- ==================== BROAD DEEP MIDNIGHT NAVY HEADER BANNER ==================== -->
+  <header id="topNavbar" class="pdf-header-banner text-white relative z-40"></header>
+
+  <!-- ==================== SUBTLE CONTEXT STRIP (SILENT / ADMIN) ==================== -->
+  <div id="contextStrip" class="hidden"></div>
+
+  <!-- ==================== MAIN BOXLESS EDITORIAL WORKSPACE ==================== -->
+  <main id="appMain" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10"></main>
+
+  <!-- ==================== MINIMAL FOOTER ==================== -->
+  <footer class="border-t border-slate-200 bg-white py-5 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="font-roman font-bold tracking-wide text-navy">PUBLIC DEBATE FORUM</span>
+        <span class="text-slate-300">&middot;</span>
+        <span class="font-motto text-base text-slatepdf leading-none">Let the Voice Flow</span>
+        <span id="footerEventSubtitle" class="hidden text-slate-400"></span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="switchRoute('public', 'draws', 'all')" class="hover:text-navy underline-offset-2 hover:underline">Public Portal</button>
+        <span class="text-slate-300">&middot;</span>
+        <button onclick="switchRoute('judge', 'portal')" class="hover:text-navy underline-offset-2 hover:underline">Judge Ballot</button>
+        <span class="text-slate-300">&middot;</span>
+        <button onclick="switchRoute('admin', 'ballots')" class="hover:text-navy underline-offset-2 hover:underline">Admin</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ADMIN BALLOT OVERRIDE MODAL ==================== -->
+  <div id="overrideModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-navy/60 backdrop-blur-[2px]">
+    <div class="bg-white w-full max-w-3xl max-h-[92vh] rounded-lg shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-fade">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-start justify-between gap-4 bg-dove">
+        <div>
+          <p id="ovModalLabel" class="text-[11px] font-semibold uppercase tracking-widest text-slatepdf">Admin Manual Override</p>
+          <h3 id="ovModalTitle" class="font-editorial text-xl font-bold text-navy mt-0.5">Ballot Details</h3>
+          <p id="ovModalSubtitle" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button onclick="closeOverrideModal()" class="p-1.5 rounded-md text-slate-400 hover:text-navy hover:bg-slate-200/70 transition" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="ovModalBody" class="px-6 py-5 overflow-y-auto space-y-5 flex-1"></div>
+      <div class="px-6 py-3.5 border-t border-slate-200 bg-dove flex items-center justify-end gap-2.5">
+        <button onclick="closeOverrideModal()" class="px-4 py-2 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">Cancel</button>
+        <button onclick="saveAdminOverride()" class="px-5 py-2 rounded-md bg-navy hover:bg-navy-light text-white text-xs font-semibold transition">Save Override &amp; Recalculate</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INLINE ROOM LINK OVERRIDE MODAL ==================== -->
+  <div id="roomLinkModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/60 backdrop-blur-[2px]">
+    <div class="bg-white w-full max-w-md rounded-lg shadow-2xl border border-slate-200 overflow-hidden animate-fade">
+      <div class="px-5 py-4 border-b border-slate-200 bg-dove flex items-center justify-between">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-slatepdf">Direct Room Link</p>
+          <h3 id="roomLinkModalTitle" class="font-editorial text-lg font-bold text-navy">Edit Room Link</h3>
+        </div>
+        <button onclick="closeRoomLinkModal()" class="p-1.5 rounded-md text-slate-400 hover:text-navy hover:bg-slate-200/70">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form onsubmit="saveInlineRoomLink(event)" class="p-5 space-y-4">
+        <div>
+          <label for="inlineRoomNameInput" class="block text-xs font-semibold text-slate-700 mb-1">Room Display Name *</label>
+          <input id="inlineRoomNameInput" type="text" required
+            class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy" />
+        </div>
+        <div>
+          <label for="inlineRoomUrlInput" class="block text-xs font-semibold text-slate-700 mb-1">Discord / Zoom Room URL (leave blank to remove Join &#8599;)</label>
+          <input id="inlineRoomUrlInput" type="url" placeholder="https://discord.gg/pdf-room-1"
+            class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy" />
+          <p class="text-[11px] text-slate-500 mt-1">Updates only this room in this round without changing other rounds.</p>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" onclick="closeRoomLinkModal()" class="px-3.5 py-2 rounded-md border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-md bg-navy hover:bg-navy-light text-white text-xs font-semibold">Save Room Link</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== DIRECT IA SCORE MODAL (1-10) ==================== -->
+  <div id="directIaModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/60 backdrop-blur-[2px]">
+    <div class="bg-white w-full max-w-md rounded-lg shadow-2xl border border-slate-200 overflow-hidden animate-fade">
+      <div class="px-5 py-4 border-b border-slate-200 bg-dove flex items-center justify-between">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-slatepdf">Core Adjudication Evaluation</p>
+          <h3 id="directIaTitle" class="font-editorial text-lg font-bold text-navy">Add Direct IA Score</h3>
+        </div>
+        <button onclick="closeDirectIaModal()" class="p-1.5 rounded-md text-slate-400 hover:text-navy hover:bg-slate-200/70">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form onsubmit="submitDirectIaScore(event)" class="p-5 space-y-4">
+        <div>
+          <label for="directIaScoreInput" class="block text-xs font-semibold text-slate-700 mb-1">IA Rating (Strict Integer 1–10) *</label>
+          <input id="directIaScoreInput" type="number" step="1" min="1" max="10" required placeholder="1–10"
+            class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm font-semibold tabular-nums focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy" />
+        </div>
+        <div>
+          <label for="directIaNoteInput" class="block text-xs font-semibold text-slate-700 mb-1">Note (Optional)</label>
+          <input id="directIaNoteInput" type="text" placeholder="e.g. Strong OA & panel management in Round 1"
+            class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy" />
+        </div>
+        <div id="directIaError" class="hidden text-xs font-semibold text-oppcrimson bg-rose-50 border border-rose-200 rounded-md px-3 py-2"></div>
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" onclick="closeDirectIaModal()" class="px-3.5 py-2 rounded-md border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-md bg-navy hover:bg-navy-light text-white text-xs font-semibold">Record Rating</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM CONFIRMATION MODAL ==================== -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/60 backdrop-blur-[2px]">
+    <div class="bg-white w-full max-w-md rounded-lg shadow-2xl border border-slate-200 p-6 space-y-4 animate-fade">
+      <div>
+        <h3 id="confirmModalTitle" class="font-editorial text-lg font-bold text-navy">Confirm Action</h3>
+        <p id="confirmModalMessage" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+      </div>
+      <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">Cancel</button>
+        <button id="confirmModalActionBtn" class="px-4 py-2 rounded-md bg-navy hover:bg-navy-light text-white text-xs font-semibold transition">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION STACK ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-[calc(100vw-2.5rem)] pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION ENGINE ==================== -->
+  <script>
+    /****************************************************************************
+     * PUBLIC DEBATE FORUM — PARLIAMENTARY DEBATE TABULATION SYSTEM
+     * Reusable Event-Agnostic Single-File Prototype (localStorage: pdf_debate_tab_v4)
+     ****************************************************************************/
+
+    const STORAGE_KEY = 'pdf_debate_tab_v4';
+
+    // Global Runtime State
+    let state = null;
+    let currentPortal = 'public';       // 'public' | 'judge' | 'admin'
+    let currentView = 'draws';          // Public: 'draws' | 'team' | 'speaker' | 'reply' | 'ia' | 'open_break' | 'motions'
+                                        // Admin:  'generate_draw' | 'silent_control' | 'room_links' | 'ballots' |
+                                        //         'teams' | 'judges' | 'team' | 'speaker' | 'reply' | 'ia' | 'open_break' | 'motions' |
+                                        //         'settings' | 'snapshots' | 'audit'
+    let drawRoundFilter = 'all';
+    let adminAuthenticated = false;
+    let adminChairSearch = '';
+    let adminBallotRoundFilter = 'all';
+    let judgeSession = null;            // { judgeId, pin, justSubmittedRoomLabel }
+
+    // Modal Contexts
+    let activeOverrideRoomId = null;
+    let activeEditRoomLinkId = null;
+    let activeDirectIaJudgeId = null;
+    let pendingConfirmFn = null;
+
+    /* =========================================================================
+     * 1. CUSTOM INLINE SVG CREST LOGO — PUBLIC DEBATE FORUM
+     * ========================================================================= */
+    function getPdfLogoSvg(sizePx = 92, extraClass = '') {
+      return `
+        <svg width="${sizePx}" height="${sizePx}" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0 select-none ${extraClass}" role="img" aria-label="Public Debate Forum Crest">
+          <!-- Outer Circular Fill (#ECEEF0) & Double Midnight Navy Rings -->
+          <circle cx="120" cy="120" r="115" fill="#ECEEF0" stroke="#0B162C" stroke-width="3.2"/>
+          <circle cx="120" cy="120" r="108" fill="#F4F5F7" stroke="#0B162C" stroke-width="1.3"/>
+
+          <!-- Top Pillared Classical Emblem with Ice-Blue Tint -->
+          <g>
+            <path d="M98 40 C89 35, 81 36, 75 41 C82 44, 90 44, 98 40 Z" fill="#D4E2E6" stroke="#0B162C" stroke-width="1.1"/>
+            <path d="M99 45 C91 45, 84 49, 80 54 C87 53, 94 50, 99 45 Z" fill="#D4E2E6" stroke="#0B162C" stroke-width="1.1"/>
+            <path d="M142 40 C151 35, 159 36, 165 41 C158 44, 150 44, 142 40 Z" fill="#D4E2E6" stroke="#0B162C" stroke-width="1.1"/>
+            <path d="M141 45 C149 45, 156 49, 160 54 C153 53, 146 50, 141 45 Z" fill="#D4E2E6" stroke="#0B162C" stroke-width="1.1"/>
+            <circle cx="120" cy="40" r="18.5" fill="#ECEEF0" stroke="#0B162C" stroke-width="1.6"/>
+            <circle cx="120" cy="40" r="15" fill="#D4E2E6" stroke="#0B162C" stroke-width="1"/>
+            <path d="M108 33 L120 27 L132 33 Z" fill="#F4F5F7" stroke="#0B162C" stroke-width="1.3" stroke-linejoin="round"/>
+            <rect x="111" y="34" width="3.2" height="11" fill="#F4F5F7" stroke="#0B162C" stroke-width="1.1"/>
+            <rect x="118.4" y="34" width="3.2" height="11" fill="#F4F5F7" stroke="#0B162C" stroke-width="1.1"/>
+            <rect x="125.8" y="34" width="3.2" height="11" fill="#F4F5F7" stroke="#0B162C" stroke-width="1.1"/>
+            <line x1="108.5" y1="45.5" x2="131.5" y2="45.5" stroke="#0B162C" stroke-width="1.8"/>
+            <line x1="110.5" y1="48.5" x2="129.5" y2="48.5" stroke="#0B162C" stroke-width="1.4"/>
+          </g>
+
+          <!-- Left Mist Ice-Blue Laurel Wreath -->
+          <g stroke="#0B162C" stroke-width="1.1" stroke-linejoin="round">
+            <path d="M98 197 C54 185, 31 146, 38 100 C41 80, 50 64, 62 52" fill="none" stroke="#0B162C" stroke-width="1.5"/>
+            <path d="M58 59 C52 50, 54 43, 60 39 C63 46, 63 53, 58 59 Z" fill="#D4E2E6"/>
+            <path d="M51 74 C41 66, 40 57, 46 51 C52 58, 54 66, 51 74 Z" fill="#D4E2E6"/>
+            <path d="M56 76 C63 68, 66 61, 65 55 C59 60, 56 68, 56 76 Z" fill="#D4E2E6"/>
+            <path d="M44 92 C33 85, 31 75, 36 68 C43 75, 46 83, 44 92 Z" fill="#D4E2E6"/>
+            <path d="M49 95 C56 87, 59 79, 57 73 C51 79, 48 87, 49 95 Z" fill="#D4E2E6"/>
+            <path d="M40 112 C28 106, 26 96, 31 89 C38 95, 42 103, 40 112 Z" fill="#D4E2E6"/>
+            <path d="M45 115 C53 108, 56 100, 54 93 C48 99, 45 107, 45 115 Z" fill="#D4E2E6"/>
+            <path d="M40 133 C29 129, 26 119, 31 112 C38 117, 42 125, 40 133 Z" fill="#D4E2E6"/>
+            <path d="M47 136 C55 129, 58 121, 56 114 C50 120, 47 128, 47 136 Z" fill="#D4E2E6"/>
+            <path d="M46 154 C35 152, 31 143, 36 135 C43 139, 47 146, 46 154 Z" fill="#D4E2E6"/>
+            <path d="M54 156 C62 150, 65 142, 62 135 C56 141, 53 148, 54 156 Z" fill="#D4E2E6"/>
+            <path d="M57 173 C46 173, 41 165, 45 157 C52 160, 57 166, 57 173 Z" fill="#D4E2E6"/>
+            <path d="M66 174 C73 168, 76 161, 72 154 C67 160, 65 167, 66 174 Z" fill="#D4E2E6"/>
+            <path d="M73 188 C63 190, 56 184, 59 176 C66 178, 72 182, 73 188 Z" fill="#D4E2E6"/>
+            <path d="M84 191 C90 185, 92 179, 88 174 C82 179, 81 185, 84 191 Z" fill="#D4E2E6"/>
+          </g>
+
+          <!-- Right Mist Ice-Blue Laurel Wreath (Mirrored) -->
+          <g transform="translate(240, 0) scale(-1, 1)" stroke="#0B162C" stroke-width="1.1" stroke-linejoin="round">
+            <path d="M98 197 C54 185, 31 146, 38 100 C41 80, 50 64, 62 52" fill="none" stroke="#0B162C" stroke-width="1.5"/>
+            <path d="M58 59 C52 50, 54 43, 60 39 C63 46, 63 53, 58 59 Z" fill="#D4E2E6"/>
+            <path d="M51 74 C41 66, 40 57, 46 51 C52 58, 54 66, 51 74 Z" fill="#D4E2E6"/>
+            <path d="M56 76 C63 68, 66 61, 65 55 C59 60, 56 68, 56 76 Z" fill="#D4E2E6"/>
+            <path d="M44 92 C33 85, 31 75, 36 68 C43 75, 46 83, 44 92 Z" fill="#D4E2E6"/>
+            <path d="M49 95 C56 87, 59 79, 57 73 C51 79, 48 87, 49 95 Z" fill="#D4E2E6"/>
+            <path d="M40 112 C28 106, 26 96, 31 89 C38 95, 42 103, 40 112 Z" fill="#D4E2E6"/>
+            <path d="M45 115 C53 108, 56 100, 54 93 C48 99, 45 107, 45 115 Z" fill="#D4E2E6"/>
+            <path d="M40 133 C29 129, 26 119, 31 112 C38 117, 42 125, 40 133 Z" fill="#D4E2E6"/>
+            <path d="M47 136 C55 129, 58 121, 56 114 C50 120, 47 128, 47 136 Z" fill="#D4E2E6"/>
+            <path d="M46 154 C35 152, 31 143, 36 135 C43 139, 47 146, 46 154 Z" fill="#D4E2E6"/>
+            <path d="M54 156 C62 150, 65 142, 62 135 C56 141, 53 148, 54 156 Z" fill="#D4E2E6"/>
+            <path d="M57 173 C46 173, 41 165, 45 157 C52 160, 57 166, 57 173 Z" fill="#D4E2E6"/>
+            <path d="M66 174 C73 168, 76 161, 72 154 C67 160, 65 167, 66 174 Z" fill="#D4E2E6"/>
+            <path d="M73 188 C63 190, 56 184, 59 176 C66 178, 72 182, 73 188 Z" fill="#D4E2E6"/>
+            <path d="M84 191 C90 185, 92 179, 88 174 C82 179, 81 185, 84 191 Z" fill="#D4E2E6"/>
+          </g>
+
+          <!-- Dark Navy Serif Center Text -->
+          <g fill="#0B162C" text-anchor="middle" font-family="Cinzel, Playfair Display, Georgia, serif" font-weight="700">
+            <text x="120" y="88" font-size="21.5" letter-spacing="0.8">PUBLIC</text>
+            <text x="120" y="112" font-size="21.5" letter-spacing="0.8">DEBATE</text>
+            <text x="120" y="136" font-size="21.5" letter-spacing="0.8">FORUM</text>
+          </g>
+
+          <!-- Hairline Rule & Mini Shield -->
+          <line x1="78" y1="145" x2="112" y2="145" stroke="#0B162C" stroke-width="1"/>
+          <line x1="128" y1="145" x2="162" y2="145" stroke="#0B162C" stroke-width="1"/>
+          <path d="M117 142 L123 142 L123 146.5 L120 149 L117 146.5 Z" fill="#D4E2E6" stroke="#0B162C" stroke-width="1"/>
+
+          <!-- Speaker Silhouette at Stepped Podium -->
+          <g fill="#0B162C">
+            <ellipse cx="120" cy="158.5" rx="4.5" ry="5.5"/>
+            <path d="M108 172 C109 166, 114 164.5, 120 164.5 C126 164.5, 131 166, 132 172 L133 175 L107 175 Z"/>
+            <polygon points="118.2,165 121.8,165 120,171.5" fill="#F4F5F7"/>
+            <polygon points="119.4,166.5 120.6,166.5 120.9,173 119.1,173" fill="#0B162C"/>
+            <rect x="99" y="176.5" width="42" height="4.5" rx="0.8"/>
+            <rect x="103" y="182" width="34" height="3"/>
+            <rect x="111.5" y="186" width="17" height="24"/>
+            <line x1="114.5" y1="188" x2="114.5" y2="208" stroke="#ECEEF0" stroke-width="0.9" opacity="0.5"/>
+            <line x1="125.5" y1="188" x2="125.5" y2="208" stroke="#ECEEF0" stroke-width="0.9" opacity="0.5"/>
+            <rect x="104" y="211" width="32" height="3.5"/>
+            <rect x="99.5" y="215.5" width="41" height="4"/>
+            <rect x="95" y="220.5" width="50" height="4.5"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    /* =========================================================================
+     * 2. CORE UTILITIES, STRICT PARSERS & EXACT BINOMIAL TEST
+     * ========================================================================= */
+
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /** Smart Exact normalization: ignores case, extra spaces, hyphens & punctuation */
+    function normalizeTeamName(name) {
+      return String(name || '')
+        .trim()
+        .toLowerCase()
+        .replace(/[\s\-_.,/\\'"!@#$%^&*()+=\[\]{}|:;<>?~`]+/g, '');
+    }
+
+    /** Strict integer parser: rejects decimals, blanks, booleans, or non-digits */
+    function parseStrictInt(val) {
+      if (val === null || val === undefined || typeof val === 'boolean') return null;
+      if (typeof val === 'number') return Number.isInteger(val) ? val : null;
+      const s = String(val).trim();
+      if (!/^\d+$/.test(s)) return null;
+      return parseInt(s, 10);
+    }
+
+    function nextId(list) {
+      return list.length ? Math.max(...list.map(x => Number(x.id) || 0)) + 1 : 1;
+    }
+
+    function generateUniquePin(judgesList) {
+      const existing = new Set(judgesList.map(j => String(j.pin)));
+      for (let i = 0; i < 1000; i++) {
+        const pin = String(Math.floor(100000 + Math.random() * 900000));
+        if (!existing.has(pin)) return pin;
+      }
+      return String(Date.now()).slice(-6);
+    }
+
+    function formatTime(iso) {
+      if (!iso) return '';
+      try {
+        return new Date(iso).toLocaleString('en-US', {
+          month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+        });
+      } catch (e) {
+        return iso;
+      }
+    }
+
+    /** Exact two-tailed Binomial test p-value for H0: p = 0.5 */
+    function binomialTwoTailedPValue(govWins, oppWins) {
+      const n = govWins + oppWins;
+      if (n <= 0 || govWins === oppWins) return 1.0;
+      const k = Math.min(govWins, oppWins);
+      const logFact = new Array(n + 1).fill(0);
+      for (let i = 1; i <= n; i++) logFact[i] = logFact[i - 1] + Math.log(i);
+      const logHalfN = n * Math.log(0.5);
+      let oneTail = 0;
+      for (let i = 0; i <= k; i++) {
+        oneTail += Math.exp((logFact[n] - logFact[i] - logFact[n - i]) + logHalfN);
+      }
+      return Math.min(1.0, 2 * oneTail);
+    }
+
+    function getBalanceStatusLabel(govWins, oppWins) {
+      if (govWins + oppWins === 0) return 'NO DEBATED ROOMS';
+      const p = binomialTwoTailedPValue(govWins, oppWins);
+      if (p < 0.05) return 'IMBALANCED AT 95% LEVEL';
+      if (p < 0.10) return 'IMBALANCED AT 90% LEVEL';
+      if (p < 0.50) return 'IMBALANCED AT 50% LEVEL';
+      return 'BALANCED';
+    }
+
+    function copyToClipboard(text, message = 'Copied to clipboard') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(message, 'success');
+      } catch (err) {
+        showToast('Could not copy automatically. Value: ' + text, 'info');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function getTeam(id) { return state.teams.find(t => t.id === id) || null; }
+    function getJudge(id) { return state.judges.find(j => j.id === id) || null; }
+    function getRound(id) { return state.rounds.find(r => r.id === id) || null; }
+    function getRoom(id) { return state.rooms.find(r => r.id === id) || null; }
+    function getBallotByRoom(roomId) { return state.ballots.find(b => b.roomId === roomId) || null; }
+
+    /* =========================================================================
+     * 3. REUSABLE EVENT-AGNOSTIC DEMO DATA & PERSISTENCE (pdf_debate_tab_v4)
+     * ========================================================================= */
+
+    function createInitialDemoState() {
+      const now = Date.now();
+      const tR1B1 = new Date(now - 75 * 60000).toISOString();
+      const tR1B2 = new Date(now - 68 * 60000).toISOString();
+      const tR1B3 = new Date(now - 60 * 60000).toISOString();
+      const tR2Draw = new Date(now - 35 * 60000).toISOString();
+      const tR2B1 = new Date(now - 14 * 60000).toISOString();
+
+      const core = {
+        settings: {
+          eventSubtitle: '',
+          breakCount: 4,
+          adminPassword: 'admin123'
+        },
+        savedRooms: [
+          { id: 1, name: 'Room 1', url: 'https://discord.gg/pdf-room-1' },
+          { id: 2, name: 'Room 2', url: 'https://discord.gg/pdf-room-2' },
+          { id: 3, name: 'Room 3', url: 'https://discord.gg/pdf-room-3' },
+          { id: 4, name: 'Room 4', url: 'https://discord.gg/pdf-room-4' }
+        ],
+        teams: [
+          { id: 1, name: 'NSU Ecoes to the void', normName: normalizeTeamName('NSU Ecoes to the void'), institution: 'North South University', speaker1: 'Tanvir Ahmed', speaker2: 'Sadia Nowsheen', speaker3: 'Farhan Sadik' },
+          { id: 2, name: 'PDF-Alpha Q', normName: normalizeTeamName('PDF-Alpha Q'), institution: 'Army IBA', speaker1: 'Mehedi Hasan', speaker2: 'Nusrat Jahan', speaker3: 'Adnan Sami' },
+          { id: 3, name: 'DU-A', normName: normalizeTeamName('DU-A'), institution: 'Dhaka University', speaker1: 'Arif Hasan', speaker2: 'Maliha Tasnim', speaker3: 'Rafiul Islam' },
+          { id: 4, name: 'JU Apocalypse', normName: normalizeTeamName('JU Apocalypse'), institution: 'Jahangirnagar University', speaker1: 'Sakib Al Mahmud', speaker2: 'Tasfia Rahman', speaker3: 'Imran Hossain' },
+          { id: 5, name: 'IUT Alpha', normName: normalizeTeamName('IUT Alpha'), institution: 'Islamic University of Technology', speaker1: 'Raiyan Kabir', speaker2: 'Sumaiya Akter', speaker3: 'Touhidul Islam' },
+          { id: 6, name: 'NSU Beta', normName: normalizeTeamName('NSU Beta'), institution: 'North South University', speaker1: 'Nafis Karim', speaker2: 'Orpa Chowdhury', speaker3: 'Zahidul Haque' }
+        ],
+        judges: [
+          { id: 1, name: 'Adnan Chowdhury (Core)', institution: 'Independent', isIA: true, pin: '111111' },
+          { id: 2, name: 'Farzana Akter (Core)', institution: 'Independent', isIA: true, pin: '222222' },
+          { id: 3, name: 'Mahmudul Hasan (Core)', institution: 'Independent', isIA: true, pin: '333333' },
+          { id: 4, name: 'Rakibul Islam (IA)', institution: 'Independent', isIA: true, pin: '444444' },
+          { id: 5, name: 'Sabrina Sultana (Panel)', institution: 'Dhaka University', isIA: false, pin: '555555' },
+          { id: 6, name: 'Tanjid Rahman (Panel)', institution: 'North South University', isIA: false, pin: '666666' }
+        ],
+        rounds: [
+          {
+            id: 1,
+            roundNum: 1,
+            category: 'Science',
+            motion: 'This House Believes That academics should not publicly debate famous pseudoscientists (e.g., advocates of science denialism, hoaxes, conspiracy theories, etc.)',
+            isSilent: false
+          },
+          {
+            id: 2,
+            roundNum: 2,
+            category: 'Politics',
+            motion: 'This House Would replace single-member parliamentary constituencies with nationwide proportional representation.',
+            isSilent: true
+          }
+        ],
+        rooms: [
+          // Round 1 (OPEN) — All 3 Ballots Submitted
+          { id: 1, roundId: 1, roomName: 'Room 1', roomLink: 'https://discord.gg/pdf-room-1', govTeamId: 1, oppTeamId: 6, chairId: 1, panelistIds: [4] },
+          { id: 2, roundId: 1, roomName: 'Room 2', roomLink: 'https://discord.gg/pdf-room-2', govTeamId: 3, oppTeamId: 2, chairId: 2, panelistIds: [5] },
+          { id: 3, roundId: 1, roomName: 'Room 3', roomLink: 'https://discord.gg/pdf-room-3', govTeamId: 4, oppTeamId: 5, chairId: 3, panelistIds: [6] },
+          // Round 2 (SILENT) — Room 1 Submitted, Rooms 2 (222222) & 3 (333333) Pending
+          { id: 4, roundId: 2, roomName: 'Room 1', roomLink: 'https://discord.gg/pdf-room-1', govTeamId: 1, oppTeamId: 2, chairId: 1, panelistIds: [4] },
+          { id: 5, roundId: 2, roomName: 'Room 2', roomLink: 'https://discord.gg/pdf-room-2', govTeamId: 4, oppTeamId: 3, chairId: 2, panelistIds: [5] },
+          { id: 6, roundId: 2, roomName: 'Room 3', roomLink: 'https://discord.gg/pdf-room-3', govTeamId: 5, oppTeamId: 6, chairId: 3, panelistIds: [6] }
+        ],
+        ballots: [
+          // Round 1, Room 1 — Gov Win: NSU Ecoes to the void (267) vs NSU Beta (259)
+          {
+            id: 1, roomId: 1, winner: 'gov', isWalkover: false,
+            govS1: 77, govS2: 76, govS3: 76, govReplySpeaker: 'Tanvir Ahmed', govReply: 38,
+            oppS1: 75, oppS2: 74, oppS3: 73, oppReplySpeaker: 'Nafis Karim', oppReply: 37,
+            submittedBy: 'Adnan Chowdhury (Core)', submittedAt: tR1B1, updatedAt: tR1B1, isEdited: false, editReason: ''
+          },
+          // Round 1, Room 2 — Opp Win: PDF-Alpha Q (265) vs DU-A (258)
+          {
+            id: 2, roomId: 2, winner: 'opp', isWalkover: false,
+            govS1: 74, govS2: 74, govS3: 73, govReplySpeaker: 'Arif Hasan', govReply: 37,
+            oppS1: 76, oppS2: 76, oppS3: 75, oppReplySpeaker: 'Mehedi Hasan', oppReply: 38,
+            submittedBy: 'Farzana Akter (Core)', submittedAt: tR1B2, updatedAt: tR1B2, isEdited: false, editReason: ''
+          },
+          // Round 1, Room 3 — Gov Win: JU Apocalypse (264) vs IUT Alpha (258)
+          {
+            id: 3, roomId: 3, winner: 'gov', isWalkover: false,
+            govS1: 76, govS2: 75, govS3: 75, govReplySpeaker: 'Sakib Al Mahmud', govReply: 38,
+            oppS1: 74, oppS2: 74, oppS3: 73, oppReplySpeaker: 'Raiyan Kabir', oppReply: 37,
+            submittedBy: 'Mahmudul Hasan (Core)', submittedAt: tR1B3, updatedAt: tR1B3, isEdited: false, editReason: ''
+          },
+          // Round 2, Room 1 (SILENT) — Opp Win: PDF-Alpha Q (266) vs NSU Ecoes to the void (261)
+          {
+            id: 4, roomId: 4, winner: 'opp', isWalkover: false,
+            govS1: 75, govS2: 75, govS3: 74, govReplySpeaker: 'Sadia Nowsheen', govReply: 37,
+            oppS1: 77, oppS2: 76, oppS3: 75, oppReplySpeaker: 'Nusrat Jahan', oppReply: 38,
+            submittedBy: 'Adnan Chowdhury (Core)', submittedAt: tR2B1, updatedAt: tR2B1, isEdited: false, editReason: ''
+          }
+        ],
+        iaScores: [
+          { id: 1, ballotId: 1, judgeId: 4, score: 9, note: 'Round 1 Room 1 (Chair: Adnan Chowdhury)', createdAt: tR1B1 },
+          { id: 2, ballotId: 2, judgeId: 5, score: 8, note: 'Round 1 Room 2 (Chair: Farzana Akter)', createdAt: tR1B2 },
+          { id: 3, ballotId: 3, judgeId: 6, score: 8, note: 'Round 1 Room 3 (Chair: Mahmudul Hasan)', createdAt: tR1B3 },
+          { id: 4, ballotId: 4, judgeId: 4, score: 9, note: 'Round 2 Room 1 (Chair: Adnan Chowdhury)', createdAt: tR2B1 }
+        ]
+      };
+
+      const initialSnapshot = {
+        id: 1,
+        label: 'Initial Demo State (Round 1 OPEN, Round 2 SILENT)',
+        meta: '6 Teams · 2 Rounds · 4/6 Ballots',
+        createdAt: tR2Draw,
+        dataJson: JSON.stringify(core)
+      };
+
+      const initialAudit = [
+        {
+          id: 5, type: 'ballot', action: 'E-Ballot Submitted (Silent Round)',
+          details: 'Round 2 · Room 1 submitted by Adnan Chowdhury (Core) — PDF-Alpha Q (Opp 266) def. NSU Ecoes to the void (Gov 261). Withheld publicly.',
+          createdAt: tR2B1
+        },
+        {
+          id: 4, type: 'draw', action: 'Round 2 Draw Generated (SILENT)',
+          details: 'Power-paired 3 rooms using Round 1 standings and auto-assigned saved Room 1–3 links.',
+          createdAt: tR2Draw
+        },
+        {
+          id: 3, type: 'ballot', action: 'E-Ballot Submitted',
+          details: 'Round 1 · Room 3 submitted by Mahmudul Hasan (Core) — JU Apocalypse (Gov 264) def. IUT Alpha (Opp 258).',
+          createdAt: tR1B3
+        },
+        {
+          id: 2, type: 'ballot', action: 'E-Ballot Submitted',
+          details: 'Round 1 · Room 2 submitted by Farzana Akter (Core) — PDF-Alpha Q (Opp 265) def. DU-A (Gov 258).',
+          createdAt: tR1B2
+        },
+        {
+          id: 1, type: 'ballot', action: 'E-Ballot Submitted',
+          details: 'Round 1 · Room 1 submitted by Adnan Chowdhury (Core) — NSU Ecoes to the void (Gov 267) def. NSU Beta (Opp 259).',
+          createdAt: tR1B1
+        }
+      ];
+
+      return { ...core, snapshots: [initialSnapshot], auditLogs: initialAudit };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.settings && Array.isArray(parsed.teams) && Array.isArray(parsed.rounds)) {
+            if (!Array.isArray(parsed.savedRooms)) parsed.savedRooms = [];
+            if (parsed.settings.eventSubtitle === undefined) parsed.settings.eventSubtitle = '';
+            state = parsed;
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Resetting state after storage read error:', err);
+      }
+      state = createInitialDemoState();
+      saveState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        showToast('Storage quota warning: Please export a JSON backup.', 'error');
+      }
+    }
+
+    function createSnapshot(label) {
+      const core = {
+        settings: state.settings,
+        savedRooms: state.savedRooms,
+        teams: state.teams,
+        judges: state.judges,
+        rounds: state.rounds,
+        rooms: state.rooms,
+        ballots: state.ballots,
+        iaScores: state.iaScores
+      };
+      state.snapshots.unshift({
+        id: nextId(state.snapshots),
+        label,
+        meta: `${state.teams.length} Teams · ${state.rounds.length} Rounds · ${state.ballots.length}/${state.rooms.length} Ballots`,
+        createdAt: new Date().toISOString(),
+        dataJson: JSON.stringify(core)
+      });
+      if (state.snapshots.length > 35) state.snapshots = state.snapshots.slice(0, 35);
+    }
+
+    function addAuditLog(type, action, details) {
+      state.auditLogs.unshift({
+        id: nextId(state.auditLogs),
+        type,
+        action,
+        details,
+        createdAt: new Date().toISOString()
+      });
+      if (state.auditLogs.length > 100) state.auditLogs = state.auditLogs.slice(0, 100);
+    }
+
+    /* =========================================================================
+     * 4. DYNAMIC TABULATION ENGINE (TRUE INTERNAL VS PUBLIC FILTERED)
+     * ========================================================================= */
+
+    function computeAllTabs(includeSilent) {
+      const breakCount = Number(state.settings.breakCount) || 4;
+      const visibleRoundIds = new Set(
+        state.rounds.filter(r => includeSilent || !r.isSilent).map(r => r.id)
+      );
+
+      const teamMap = {};
+      const speakerMap = {};
+      state.teams.forEach(t => {
+        teamMap[t.id] = {
+          teamId: t.id, name: t.name, institution: t.institution,
+          roundsPlayed: 0, wins: 0, totalScore: 0, margin: 0
+        };
+        [t.speaker1, t.speaker2, t.speaker3].forEach(sp => {
+          speakerMap[`${t.id}::${sp}`] = {
+            teamId: t.id, speakerName: sp, teamName: t.name, institution: t.institution,
+            speeches: 0, totalScore: 0, avgScore: 0
+          };
+        });
+      });
+
+      const replyMap = {};
+      const visibleBallotIds = new Set();
+
+      state.rooms.forEach(rm => {
+        if (!visibleRoundIds.has(rm.roundId)) return;
+        const b = getBallotByRoom(rm.id);
+        if (!b) return;
+        visibleBallotIds.add(b.id);
+
+        const govT = getTeam(rm.govTeamId);
+        const oppT = getTeam(rm.oppTeamId);
+        const govStat = teamMap[rm.govTeamId];
+        const oppStat = teamMap[rm.oppTeamId];
+        if (!govT || !oppT || !govStat || !oppStat) return;
+
+        const govTotal = b.govS1 + b.govS2 + b.govS3 + b.govReply;
+        const oppTotal = b.oppS1 + b.oppS2 + b.oppS3 + b.oppReply;
+
+        govStat.roundsPlayed += 1;
+        oppStat.roundsPlayed += 1;
+        govStat.totalScore += govTotal;
+        oppStat.totalScore += oppTotal;
+        if (b.winner === 'gov') govStat.wins += 1;
+        else oppStat.wins += 1;
+
+        if (!b.isWalkover) {
+          const diff = govTotal - oppTotal;
+          govStat.margin += diff;
+          oppStat.margin -= diff;
+
+          [
+            [govT, [b.govS1, b.govS2, b.govS3]],
+            [oppT, [b.oppS1, b.oppS2, b.oppS3]]
+          ].forEach(([team, scores]) => {
+            [team.speaker1, team.speaker2, team.speaker3].forEach((sp, i) => {
+              const row = speakerMap[`${team.id}::${sp}`];
+              if (row) {
+                row.speeches += 1;
+                row.totalScore += scores[i];
+              }
+            });
+          });
+
+          [
+            [govT, b.govReplySpeaker, b.govReply],
+            [oppT, b.oppReplySpeaker, b.oppReply]
+          ].forEach(([team, spName, rScore]) => {
+            const key = `${team.id}::${spName}`;
+            if (!replyMap[key]) {
+              replyMap[key] = {
+                teamId: team.id, speakerName: spName, teamName: team.name, institution: team.institution,
+                replies: 0, totalScore: 0, avgScore: 0
+              };
+            }
+            replyMap[key].replies += 1;
+            replyMap[key].totalScore += rScore;
+          });
+        }
+      });
+
+      // 1. Team Tab
+      const teamTab = Object.values(teamMap).sort((a, b) =>
+        (b.wins - a.wins) || (b.totalScore - a.totalScore) || (b.margin - a.margin) || a.name.localeCompare(b.name)
+      );
+      teamTab.forEach((row, idx) => {
+        row.rank = idx + 1;
+        row.isBreaking = row.rank <= breakCount;
+      });
+
+      // 2. Speaker Tab
+      const speakerTab = Object.values(speakerMap)
+        .map(s => ({ ...s, avgScore: s.speeches ? s.totalScore / s.speeches : 0 }))
+        .sort((a, b) => (b.totalScore - a.totalScore) || (b.avgScore - a.avgScore) || a.speakerName.localeCompare(b.speakerName));
+      speakerTab.forEach((row, idx) => { row.rank = idx + 1; });
+
+      // 3. Reply Tab
+      const replyTab = Object.values(replyMap)
+        .map(s => ({ ...s, avgScore: s.replies ? s.totalScore / s.replies : 0 }))
+        .sort((a, b) => (b.totalScore - a.totalScore) || (b.avgScore - a.avgScore) || a.speakerName.localeCompare(b.speakerName));
+      replyTab.forEach((row, idx) => { row.rank = idx + 1; });
+
+      // 4. IA Tab
+      const iaMap = {};
+      state.judges.forEach(j => {
+        iaMap[j.id] = {
+          judgeId: j.id, name: j.name, institution: j.institution, isIA: !!j.isIA,
+          roundsChaired: 0, roundsPaneled: 0, scoreSum: 0, scoreCount: 0, avgScore: 0
+        };
+      });
+
+      state.rooms.forEach(rm => {
+        if (!visibleRoundIds.has(rm.roundId) || !getBallotByRoom(rm.id)) return;
+        if (iaMap[rm.chairId]) iaMap[rm.chairId].roundsChaired += 1;
+        (rm.panelistIds || []).forEach(pid => {
+          if (iaMap[pid]) iaMap[pid].roundsPaneled += 1;
+        });
+      });
+
+      state.iaScores.forEach(sc => {
+        if (sc.ballotId !== null && !visibleBallotIds.has(sc.ballotId)) return;
+        if (iaMap[sc.judgeId]) {
+          iaMap[sc.judgeId].scoreSum += sc.score;
+          iaMap[sc.judgeId].scoreCount += 1;
+        }
+      });
+
+      const iaTab = Object.values(iaMap)
+        .map(j => ({ ...j, avgScore: j.scoreCount ? j.scoreSum / j.scoreCount : 0 }))
+        .sort((a, b) =>
+          (b.avgScore - a.avgScore) ||
+          (b.scoreSum - a.scoreSum) ||
+          ((b.roundsChaired + b.roundsPaneled) - (a.roundsChaired + a.roundsPaneled)) ||
+          a.name.localeCompare(b.name)
+        );
+      iaTab.forEach((row, idx) => { row.rank = idx + 1; });
+
+      // 5. Open Break
+      const openBreak = teamTab.filter(t => t.isBreaking);
+
+      // 6. Tabbycat-Style Motion Statistics
+      const motionStats = [...state.rounds]
+        .sort((a, b) => a.roundNum - b.roundNum)
+        .map(rnd => {
+          if (!includeSilent && rnd.isSilent) {
+            return {
+              roundId: rnd.id, roundNum: rnd.roundNum, category: rnd.category || '',
+              motion: rnd.motion, isSilent: true, hidden: true
+            };
+          }
+          const rndRooms = state.rooms.filter(rm => rm.roundId === rnd.id);
+          let govWins = 0, oppWins = 0, walkoverExcluded = 0;
+          rndRooms.forEach(rm => {
+            const b = getBallotByRoom(rm.id);
+            if (!b) return;
+            if (b.isWalkover) walkoverExcluded += 1;
+            else if (b.winner === 'gov') govWins += 1;
+            else oppWins += 1;
+          });
+          const debated = govWins + oppWins;
+          const govPct = debated ? Math.round((govWins / debated) * 100) : 0;
+          const oppPct = debated ? (100 - govPct) : 0;
+          return {
+            roundId: rnd.id, roundNum: rnd.roundNum, category: rnd.category || '',
+            motion: rnd.motion, isSilent: !!rnd.isSilent, hidden: false,
+            debated, govWins, oppWins, govPct, oppPct, walkoverExcluded,
+            balanceLabel: getBalanceStatusLabel(govWins, oppWins)
+          };
+        });
+
+      return {
+        breakCount, teamTab, speakerTab, replyTab, iaTab, openBreak, motionStats,
+        silentRounds: state.rounds.filter(r => r.isSilent)
+      };
+    }
+
+    /* =========================================================================
+     * 5. STRICT BALLOT VALIDATION (70–80 MAIN, 35–40 REPLY, 1–10 IA, WALKOVER)
+     * ========================================================================= */
+
+    function validateBallotPayload(room, payload) {
+      const gov = getTeam(room.govTeamId);
+      const opp = getTeam(room.oppTeamId);
+      const errors = [];
+
+      const winner = payload.winner;
+      if (winner !== 'gov' && winner !== 'opp') {
+        errors.push('Select the winning side (Government or Opposition).');
+      }
+
+      const isWalkover = !!payload.isWalkover;
+      let scores = {};
+
+      if (isWalkover) {
+        if (winner === 'gov') {
+          scores = {
+            govS1: 75, govS2: 75, govS3: 75, govReplySpeaker: gov.speaker1, govReply: 38,
+            oppS1: 0, oppS2: 0, oppS3: 0, oppReplySpeaker: opp.speaker1, oppReply: 0
+          };
+        } else if (winner === 'opp') {
+          scores = {
+            govS1: 0, govS2: 0, govS3: 0, govReplySpeaker: gov.speaker1, govReply: 0,
+            oppS1: 75, oppS2: 75, oppS3: 75, oppReplySpeaker: opp.speaker1, oppReply: 38
+          };
+        }
+      } else {
+        const mainFields = [
+          ['govS1', `Gov Speaker 1 (${gov.speaker1})`],
+          ['govS2', `Gov Speaker 2 (${gov.speaker2})`],
+          ['govS3', `Gov Speaker 3 (${gov.speaker3})`],
+          ['oppS1', `Opp Speaker 1 (${opp.speaker1})`],
+          ['oppS2', `Opp Speaker 2 (${opp.speaker2})`],
+          ['oppS3', `Opp Speaker 3 (${opp.speaker3})`]
+        ];
+        mainFields.forEach(([k, label]) => {
+          const v = parseStrictInt(payload[k]);
+          if (v === null || v < 70 || v > 80) {
+            errors.push(`${label} must be a whole integer between 70 and 80 (no decimals).`);
+          } else {
+            scores[k] = v;
+          }
+        });
+
+        [
+          ['gov', 'Government', gov],
+          ['opp', 'Opposition', opp]
+        ].forEach(([side, label, team]) => {
+          const rScore = parseStrictInt(payload[`${side}Reply`]);
+          if (rScore === null || rScore < 35 || rScore > 40) {
+            errors.push(`${label} Reply speech must be a whole integer between 35 and 40 (no decimals).`);
+          } else {
+            scores[`${side}Reply`] = rScore;
+          }
+          const rSpk = String(payload[`${side}ReplySpeaker`] || '').trim();
+          if (rSpk !== team.speaker1 && rSpk !== team.speaker2) {
+            errors.push(`${label} Reply speaker must be Speaker 1 (${team.speaker1}) or Speaker 2 (${team.speaker2}).`);
+          } else {
+            scores[`${side}ReplySpeaker`] = rSpk;
+          }
+        });
+
+        if (errors.length === 0) {
+          const gTot = scores.govS1 + scores.govS2 + scores.govS3 + scores.govReply;
+          const oTot = scores.oppS1 + scores.oppS2 + scores.oppS3 + scores.oppReply;
+          if (gTot === oTot) {
+            errors.push(`No Tie / Low-Point Win: Both teams have ${gTot}. The winning team must have a strictly higher total score.`);
+          } else if (winner === 'gov' && gTot < oTot) {
+            errors.push(`No Low-Point Win: Government (${gTot}) cannot win with a lower total than Opposition (${oTot}).`);
+          } else if (winner === 'opp' && oTot < gTot) {
+            errors.push(`No Low-Point Win: Opposition (${oTot}) cannot win with a lower total than Government (${gTot}).`);
+          }
+        }
+      }
+
+      const iaParsed = [];
+      (room.panelistIds || []).forEach(pid => {
+        const j = getJudge(pid);
+        const val = parseStrictInt(payload.iaScores ? payload.iaScores[String(pid)] : '');
+        if (val === null || val < 1 || val > 10) {
+          errors.push(`Panelist/IA rating for ${j ? j.name : 'Judge #' + pid} must be a whole integer between 1 and 10.`);
+        } else {
+          iaParsed.push({ judgeId: pid, score: val });
+        }
+      });
+
+      return errors.length ? { valid: false, errors } : { valid: true, parsed: { winner, isWalkover, scores, iaScores: iaParsed } };
+    }
+
+    /* =========================================================================
+     * 6. ROUTING & BROAD DEEP MIDNIGHT NAVY HEADER RENDERER
+     * ========================================================================= */
+
+    function switchRoute(portal, view, param = null, triggerEl = null) {
+      if (triggerEl) {
+        const dd = triggerEl.closest('.nav-dropdown');
+        if (dd) {
+          dd.classList.remove('is-open');
+          dd.classList.add('suppress-hover');
+          dd.addEventListener('mouseleave', () => dd.classList.remove('suppress-hover'), { once: true });
+        }
+      }
+      document.querySelectorAll('.nav-dropdown.is-open').forEach(d => d.classList.remove('is-open'));
+
+      currentPortal = portal;
+      if (portal === 'public') {
+        currentView = view || 'draws';
+        if (currentView === 'draws' && param !== null) drawRoundFilter = param;
+      } else if (portal === 'judge') {
+        currentView = 'portal';
+      } else if (portal === 'admin') {
+        currentView = view || 'ballots';
+      }
+
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleDropdownTouch(event, btn) {
+      const dd = btn.closest('.nav-dropdown');
+      if (!dd) return;
+      const wasOpen = dd.classList.contains('is-open');
+      document.querySelectorAll('.nav-dropdown.is-open').forEach(d => d.classList.remove('is-open'));
+      if (!wasOpen) dd.classList.add('is-open');
+      event.stopPropagation();
+    }
+
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.nav-dropdown.is-open').forEach(d => d.classList.remove('is-open'));
+    });
+
+    function renderNavbar() {
+      const nav = document.getElementById('topNavbar');
+      const sortedRounds = [...state.rounds].sort((a, b) => b.roundNum - a.roundNum);
+      const standingsViews = ['team', 'speaker', 'reply', 'ia', 'open_break'];
+      const subtitle = (state.settings.eventSubtitle || '').trim();
+
+      // Top-Right Utility Row Links
+      let utilityLinksHTML = '';
+      if (currentPortal === 'admin' && adminAuthenticated) {
+        utilityLinksHTML = `
+          <button onclick="switchRoute('public', 'draws', 'all')" class="hover:text-white transition">Public Portal</button>
+          <span class="text-slate-600">&middot;</span>
+          <button onclick="switchRoute('judge', 'portal')" class="hover:text-white transition">Judge Ballot</button>
+          <span class="text-slate-600">&middot;</span>
+          <button onclick="adminLogout()" class="text-ice hover:text-white transition font-medium">Logout</button>
+        `;
+      } else if (currentPortal === 'judge') {
+        utilityLinksHTML = `
+          <button onclick="switchRoute('public', 'draws', 'all')" class="hover:text-white transition">Public Portal</button>
+          <span class="text-slate-600">&middot;</span>
+          <button onclick="switchRoute('admin', 'ballots')" class="hover:text-white transition">Admin</button>
+        `;
+      } else {
+        utilityLinksHTML = `
+          <button onclick="switchRoute('judge', 'portal')" class="hover:text-white transition">Judge Ballot</button>
+          <span class="text-slate-600">&middot;</span>
+          <button onclick="switchRoute('admin', 'ballots')" class="${currentPortal === 'admin' ? 'text-white font-medium' : 'hover:text-white'} transition">Admin</button>
+        `;
+      }
+
+      // Bottom-Right Main Navigation Row (Hover Dropdowns + 4px Flush Active Bar)
+      let mainNavHTML = '';
+      if (currentPortal === 'admin' && adminAuthenticated) {
+        const roundsActive = ['generate_draw', 'silent_control', 'room_links'].includes(currentView);
+        const ballotsActive = currentView === 'ballots';
+        const participantsActive = ['teams', 'judges'].includes(currentView);
+        const liveTabsActive = [...standingsViews, 'motions'].includes(currentView);
+        const systemActive = ['settings', 'snapshots', 'audit'].includes(currentView);
+
+        mainNavHTML = `
+          <nav class="flex flex-wrap items-end gap-5 sm:gap-6 text-[0.92rem] font-medium" aria-label="Admin Navigation">
+            <!-- Rounds -->
+            <div class="nav-dropdown">
+              <button onclick="toggleDropdownTouch(event, this)" class="nav-item-btn flex items-center gap-1 whitespace-nowrap ${roundsActive ? 'is-active text-white font-semibold' : 'text-slate-200 hover:text-white'}">
+                Rounds <span class="text-[10px] opacity-70">▾</span>
+              </button>
+              <div class="nav-dropdown-menu w-48">
+                <div class="bg-white text-navy rounded-md shadow-xl border border-slate-200 py-1.5 text-xs">
+                  <button onclick="switchRoute('admin', 'generate_draw', null, this)" class="w-full text-left px-3.5 py-2 hover:bg-ice-soft ${currentView === 'generate_draw' ? 'font-bold bg-ice-soft/70 text-navy' : 'text-slate-700'}">Generate Draw</button>
+                  <button onclick="switchRoute('admin', 'silent_control', null, this)" class="w-full text-left px-3.5 py-2 hover:bg-ice-soft flex items-center justify-between ${currentView === 'silent_control' ? 'font-bold bg-ice-soft/70 text-navy' : 'text-slate-700'}">
+                    <span>Silent Round Control</span>
+                    ${state.rounds.some(r => r.isSilent) ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>' : ''}
+                  </button>
+                  <button onclick="switchRoute('admin', 'room_links', null, this)" class="w-full text-left px-3.5 py-2 hover:bg-ice-soft ${currentView === 'room_links' ? 'font-bold bg-ice-soft/70 text-navy' : 'text-slate-700'}">Room Links</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ballots -->
+            <button onclick="switchRoute('admin', 'ballots')" class="nav-item-btn whitespace-nowrap ${ballotsActive ? 'is-active text-white font-semibold' : 'text-slate-200 hover:text-white'}">
+              Ballots
+            </button>
+
+            <!-- Participants -->
+            <div class="nav-dropdown">
+              <button onclick="toggleDropdownTouch(event, this)" class="nav-item-btn flex items-center gap-1 whitespace-nowrap ${participantsActive ? 'is-active text-white font-semibold' : 'text-slate-200 hover:text-white'}">
+                Participants <span class="text-[10px] opacity-70">▾</span>
+              </button>
+              <div class="nav-dropdown-menu w-48">
+                <div class="bg-white text-navy rounded-md shadow-xl border border-slate-200 py-1.5 text-xs">
+                  <button onclick="switchRoute('admin', 'teams', null, this)" class="w-full text-left px-3.5 py-2 hover:bg-ice-soft ${currentView === 'teams' ? 'font-bold bg-ice-soft/70 text-navy' : 'text-slate-700'}">Teams Registration</button>
+                  <button onclick="switchRoute('admin', 'judges', null, this)" class="w-full text-left px-3.5 py-2 hover:bg-ice-soft ${currentView === 'judges' ? 'font-bold bg-ice-soft/70 text-navy' : 'text-slate-700'}">Judges &amp; PINs</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Tabs (EXACT ORDER + Motion Stats) -->
+            <div class="nav-dropdown">
+              <button onclick="toggleDropdownTouch(event, this)" class="nav-item-btn flex items-center gap-1 whitespace-nowrap ${liveTabsActive ? 'is-active text-white font-semibold' : 'text-slate-200 hover:text-white'}">
+                Live Tabs <span class="text-[10px] opacity-70">▾</span>
+              </button>
+              <div class="nav-dropdown-menu w-44">
+                <div class="bg-white text-navy rounded-md shadow-xl border border-slate-200 py-1.5 text-xs">
+                  <button onclick="switchRoute('admin', 'team', null, this)" class="w-full text-left px-3.5 py-2 hover:bg-ice-soft ${currentView === 'team' ? 'font-bold bg-ice-soft/70 text-navy' : 'text-slate-700'}">Team Tab</button>
+                  <button onclick="switchRoute('admin', 'speaker', null, this)" class="w-full text-left px-3.5 py-2 hover:bg-ice-soft ${currentView === 'speaker' ? 'font-bold bg-ice-soft/70 text-navy' : 'text-slate-700'}">Speaker Tab</button>
+                  <button onclick="switchRoute('admin', 'reply', null, this)" class="w-full text-left px-3.5 py-2 hover:bg-ice-soft ${currentView === 'reply' ? 'font-bold bg-ice-soft/70 text-navy' : 'text-slate-700'}">Reply Tab</button>
+                  <button onclick="switchRoute('admin', 'ia', null, this)" class="w-full text-left px-3.5 py-2 hover:bg-ice-soft ${currentView === 'ia' ? 'font-bold bg-ice-soft/70 text-navy' : 'text-slate-700'}">IA Tab</button>
+                  <button onclick="switchRoute('admin', 'open_break', null, this)" class="w-full text-left px-3.5 py-2 hover:bg-ice-soft ${currentView === 'open_break' ? 'font-bold bg-ice-soft/70 text-navy' : 'text-slate-700'}">Open Break</button>
+                  <div class="my-1 border-t border-slate-100"></div>
+                  <button onclick="switchRoute('admin', 'motions', null, this)" class="w-full text-left px-3.5 py-2 hover:bg-ice-soft ${currentView === 'motions' ? 'font-bold bg-ice-soft/70 text-navy' : 'text-slate-700'}">Motion Stats</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- System -->
+            <div class="nav-dropdown">
+              <button onclick="toggleDropdownTouch(event, this)" class="nav-item-btn flex items-center gap-1 whitespace-nowrap ${systemActive ? 'is-active text-white font-semibold' : 'text-slate-200 hover:text-white'}">
+                System <span class="text-[10px] opacity-70">▾</span>
+              </button>
+              <div class="nav-dropdown-menu w-52 right-0 left-auto">
+                <div class="bg-white text-navy rounded-md shadow-xl border border-slate-200 py-1.5 text-xs">
+                  <button onclick="switchRoute('admin', 'settings', null, this)" class="w-full text-left px-3.5 py-2 hover:bg-ice-soft ${currentView === 'settings' ? 'font-bold bg-ice-soft/70 text-navy' : 'text-slate-700'}">Settings &amp; New Event</button>
+                  <button onclick="switchRoute('admin', 'snapshots', null, this)" class="w-full text-left px-3.5 py-2 hover:bg-ice-soft ${currentView === 'snapshots' ? 'font-bold bg-ice-soft/70 text-navy' : 'text-slate-700'}">Snapshots &amp; Rollback</button>
+                  <button onclick="switchRoute('admin', 'audit', null, this)" class="w-full text-left px-3.5 py-2 hover:bg-ice-soft ${currentView === 'audit' ? 'font-bold bg-ice-soft/70 text-navy' : 'text-slate-700'}">Audit Log</button>
+                  <div class="my-1 border-t border-slate-100"></div>
+                  <button onclick="exportJsonBackup(this)" class="w-full text-left px-3.5 py-2 hover:bg-ice-soft text-slate-700">Export JSON Backup</button>
+                </div>
+              </div>
+            </div>
+          </nav>
+        `;
+      } else {
+        const drawsActive = currentPortal === 'public' && currentView === 'draws';
+        const standingsActive = currentPortal === 'public' && standingsViews.includes(currentView);
+        const motionsActive = currentPortal === 'public' && currentView === 'motions';
+
+        mainNavHTML = `
+          <nav class="flex items-end gap-6 sm:gap-8 text-[0.95rem] font-medium" aria-label="Public Navigation">
+            <!-- Draws -->
+            <div class="nav-dropdown">
+              <button onclick="toggleDropdownTouch(event, this)" class="nav-item-btn flex items-center gap-1 whitespace-nowrap ${drawsActive ? 'is-active text-white font-semibold' : 'text-slate-200 hover:text-white'}">
+                Draws <span class="text-[10px] opacity-70">▾</span>
+              </button>
+              <div class="nav-dropdown-menu w-44">
+                <div class="bg-white text-navy rounded-md shadow-xl border border-slate-200 py-1.5 text-xs">
+                  ${sortedRounds.map(r => `
+                    <button onclick="switchRoute('public', 'draws', ${r.id}, this)" class="w-full text-left px-3.5 py-2 hover:bg-ice-soft flex items-center justify-between ${drawsActive && drawRoundFilter === r.id ? 'font-bold bg-ice-soft/70 text-navy' : 'text-slate-700'}">
+                      <span>Round ${r.roundNum}</span>
+                      ${r.isSilent ? '<span class="text-[10px] uppercase tracking-wide text-slatepdf font-semibold">Silent</span>' : ''}
+                    </button>
+                  `).join('')}
+                  <div class="my-1 border-t border-slate-100"></div>
+                  <button onclick="switchRoute('public', 'draws', 'all', this)" class="w-full text-left px-3.5 py-2 hover:bg-ice-soft ${drawsActive && drawRoundFilter === 'all' ? 'font-bold bg-ice-soft/70 text-navy' : 'text-slate-700'}">All Rounds</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Standings (EXACT ORDER) -->
+            <div class="nav-dropdown">
+              <button onclick="toggleDropdownTouch(event, this)" class="nav-item-btn flex items-center gap-1 whitespace-nowrap ${standingsActive ? 'is-active text-white font-semibold' : 'text-slate-200 hover:text-white'}">
+                Standings <span class="text-[10px] opacity-70">▾</span>
+              </button>
+              <div class="nav-dropdown-menu w-44">
+                <div class="bg-white text-navy rounded-md shadow-xl border border-slate-200 py-1.5 text-xs">
+                  <button onclick="switchRoute('public', 'team', null, this)" class="w-full text-left px-3.5 py-2 hover:bg-ice-soft ${currentPortal === 'public' && currentView === 'team' ? 'font-bold bg-ice-soft/70 text-navy' : 'text-slate-700'}">Team Tab</button>
+                  <button onclick="switchRoute('public', 'speaker', null, this)" class="w-full text-left px-3.5 py-2 hover:bg-ice-soft ${currentPortal === 'public' && currentView === 'speaker' ? 'font-bold bg-ice-soft/70 text-navy' : 'text-slate-700'}">Speaker Tab</button>
+                  <button onclick="switchRoute('public', 'reply', null, this)" class="w-full text-left px-3.5 py-2 hover:bg-ice-soft ${currentPortal === 'public' && currentView === 'reply' ? 'font-bold bg-ice-soft/70 text-navy' : 'text-slate-700'}">Reply Tab</button>
+                  <button onclick="switchRoute('public', 'ia', null, this)" class="w-full text-left px-3.5 py-2 hover:bg-ice-soft ${currentPortal === 'public' && currentView === 'ia' ? 'font-bold bg-ice-soft/70 text-navy' : 'text-slate-700'}">IA Tab</button>
+                  <button onclick="switchRoute('public', 'open_break', null, this)" class="w-full text-left px-3.5 py-2 hover:bg-ice-soft ${currentPortal === 'public' && currentView === 'open_break' ? 'font-bold bg-ice-soft/70 text-navy' : 'text-slate-700'}">Open Break</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Motion Stats -->
+            <button onclick="switchRoute('public', 'motions')" class="nav-item-btn whitespace-nowrap ${motionsActive ? 'is-active text-white font-semibold' : 'text-slate-200 hover:text-white'}">
+              Motion Stats
+            </button>
+          </nav>
+        `;
+      }
+
+      nav.innerHTML = `
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 pb-0">
+          <div class="flex flex-col md:flex-row md:items-stretch justify-between gap-4">
+            <!-- Left Brand Block: Large Circular Crest + Two-Line Cinzel Title + Thin Divider + Flush-Right Delicate Cursive Motto -->
+            <button onclick="switchRoute('${currentPortal === 'admin' && adminAuthenticated ? 'admin' : 'public'}', '${currentPortal === 'admin' && adminAuthenticated ? 'ballots' : 'draws'}', 'all')"
+              class="flex items-center gap-4 sm:gap-5 pb-5 sm:pb-6 text-left group shrink-0">
+              <div class="hidden sm:block">
+                ${getPdfLogoSvg(92, 'rounded-full shadow-md ring-1 ring-white/15 group-hover:ring-ice/60 transition')}
+              </div>
+              <div class="sm:hidden">
+                ${getPdfLogoSvg(68, 'rounded-full shadow-md ring-1 ring-white/15')}
+              </div>
+
+              <div class="flex flex-col justify-center">
+                ${subtitle ? `<span class="text-[10px] font-sans font-semibold uppercase tracking-[0.2em] text-ice/80 mb-1">${escapeHTML(subtitle)}</span>` : ''}
+                <div class="font-roman font-semibold text-white tracking-[0.06em] text-[1.45rem] sm:text-[1.9rem] leading-[1.08]">
+                  <span class="block">PUBLIC DEBATE</span>
+                  <span class="block">FORUM</span>
+                </div>
+                <!-- Crisp Thin Horizontal Mist Ice-Blue Divider -->
+                <div class="w-full mt-2 mb-1" style="border-top: 1px solid rgba(212, 226, 230, 0.7);"></div>
+                <!-- Delicate Smaller Cursive Motto Aligned Flush Right -->
+                <div class="text-right">
+                  <span class="font-motto text-ice text-[1.12rem] sm:text-[1.22rem] leading-none tracking-wide">Let the Voice Flow</span>
+                </div>
+              </div>
+            </button>
+
+            <!-- Right Side: Two Clean Vertical Zones (Top-Right Utility Row + Bottom-Right Main Nav Flush on Bottom Edge) -->
+            <div class="flex flex-col justify-between items-start md:items-end gap-3 md:gap-0">
+              <!-- Top-Right Utility Row -->
+              <div class="flex items-center gap-2.5 text-[0.8rem] text-slate-400 self-end">
+                ${utilityLinksHTML}
+              </div>
+
+              <!-- Bottom-Right Main Navigation Row -->
+              <div class="w-full md:w-auto flex justify-start md:justify-end">
+                ${mainNavHTML}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderContextStrip() {
+      const strip = document.getElementById('contextStrip');
+      const silentRounds = state.rounds.filter(r => r.isSilent);
+
+      if (currentPortal === 'public' && silentRounds.length > 0) {
+        strip.className = 'bg-dove border-b border-slate-200';
+        strip.innerHTML = `
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-2 text-xs text-slate-600">
+            <span class="w-1.5 h-1.5 rounded-full bg-slatepdf shrink-0"></span>
+            <span>Silent round(s) active (${silentRounds.map(r => 'Round ' + r.roundNum).join(', ')}) — results, scores, and rankings from silent rounds are withheld publicly until published.</span>
+          </div>
+        `;
+        return;
+      }
+
+      if (currentPortal === 'admin' && adminAuthenticated && ['team', 'speaker', 'reply', 'ia', 'open_break', 'motions'].includes(currentView)) {
+        strip.className = 'bg-ice-soft border-b border-ice';
+        strip.innerHTML = `
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3 text-xs text-navy">
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-navy shrink-0"></span>
+              <span><strong>Admin True Internal View</strong> — Includes Silent Rounds so power-pairing and break calculations remain live.</span>
+            </div>
+            <button onclick="switchRoute('admin', 'silent_control')" class="text-slatepdf hover:text-navy font-semibold underline underline-offset-2 shrink-0">Manage Visibility</button>
+          </div>
+        `;
+        return;
+      }
+
+      strip.className = 'hidden';
+      strip.innerHTML = '';
+    }
+
+    function renderApp() {
+      const subEl = document.getElementById('footerEventSubtitle');
+      const sub = (state.settings.eventSubtitle || '').trim();
+      if (sub) {
+        subEl.textContent = ' · ' + sub;
+        subEl.classList.remove('hidden');
+      } else {
+        subEl.textContent = '';
+        subEl.classList.add('hidden');
+      }
+
+      renderNavbar();
+      renderContextStrip();
+
+      const main = document.getElementById('appMain');
+      if (currentPortal === 'public') {
+        renderPublicView(main);
+      } else if (currentPortal === 'judge') {
+        renderJudgePortal(main);
+      } else if (currentPortal === 'admin') {
+        if (!adminAuthenticated) renderAdminLogin(main);
+        else renderAdminView(main);
+      }
+    }
+
+    /* =========================================================================
+     * 7. PUBLIC PORTAL VIEWS (BOXLESS EDITORIAL TABLES)
+     * ========================================================================= */
+
+    function renderPublicView(main) {
+      const pub = computeAllTabs(false);
+
+      if (currentView === 'draws') {
+        const roundsToDisplay = drawRoundFilter === 'all'
+          ? [...state.rounds].sort((a, b) => b.roundNum - a.roundNum)
+          : state.rounds.filter(r => r.id === drawRoundFilter);
+
+        const activeRoundObj = drawRoundFilter === 'all' ? null : getRound(drawRoundFilter);
+
+        main.innerHTML = `
+          <div class="space-y-10 animate-fade">
+            <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-navy">
+                  ${activeRoundObj ? `Round ${activeRoundObj.roundNum} Draw` : 'Draws &amp; Motions'}
+                </h1>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+                <span><strong class="text-navy tabular-nums">${state.teams.length}</strong> Teams</span>
+                <span class="text-slate-300">&middot;</span>
+                <span><strong class="text-navy tabular-nums">${state.rounds.length}</strong> Rounds</span>
+                <span class="text-slate-300">&middot;</span>
+                <span>Open Break <strong class="text-navy tabular-nums">Top ${pub.breakCount}</strong></span>
+              </div>
+            </div>
+
+            ${roundsToDisplay.length === 0 ? `
+              <div class="py-12 text-center text-sm text-slate-400">No rounds have been generated yet.</div>
+            ` : roundsToDisplay.map(rnd => {
+              const rooms = state.rooms.filter(rm => rm.roundId === rnd.id);
+              return `
+                <section class="space-y-4">
+                  <div class="space-y-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex items-center gap-2.5">
+                        <h2 class="font-editorial text-xl font-bold text-navy">Round ${rnd.roundNum}</h2>
+                        ${rnd.isSilent
+                          ? '<span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-ice-soft text-slatepdf border border-ice">Silent</span>'
+                          : '<span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">Open</span>'
+                        }
+                      </div>
+                      <span class="text-xs text-slate-500 tabular-nums">${rooms.length} Rooms</span>
+                    </div>
+                    <p class="text-sm sm:text-[15px] text-slate-800 leading-relaxed">
+                      <span class="font-semibold text-navy">Motion:</span>
+                      <span class="font-editorial font-semibold text-navy">${escapeHTML(rnd.motion)}</span>
+                      ${rnd.category ? `<span class="text-slate-400 font-sans text-xs ml-1.5">(${escapeHTML(rnd.category)})</span>` : ''}
+                    </p>
+                  </div>
+
+                  <div class="overflow-x-auto border-t border-slate-200">
+                    <table class="w-full text-left border-collapse min-w-[660px]">
+                      <thead>
+                        <tr class="border-b border-slate-300 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                          <th class="py-3 pr-4 w-44">Room</th>
+                          <th class="py-3 px-4">Government</th>
+                          <th class="py-3 px-4">Opposition</th>
+                          <th class="py-3 px-4">Adjudicators</th>
+                          <th class="py-3 pl-4 text-right w-52">Status</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-slate-200 text-sm">
+                        ${rooms.map(rm => {
+                          const gov = getTeam(rm.govTeamId);
+                          const opp = getTeam(rm.oppTeamId);
+                          const chair = getJudge(rm.chairId);
+                          const panels = (rm.panelistIds || []).map(pid => getJudge(pid)).filter(Boolean);
+                          const ballot = getBallotByRoom(rm.id);
+
+                          let statusCell = '<span class="text-xs text-slate-400">Ongoing</span>';
+                          if (rnd.isSilent) {
+                            statusCell = '<span class="text-xs font-medium text-slatepdf">Silent</span>';
+                          } else if (ballot) {
+                            const winTeam = ballot.winner === 'gov' ? gov : opp;
+                            const sideColor = ballot.winner === 'gov' ? 'text-govteal' : 'text-oppcrimson';
+                            statusCell = `<span class="text-xs font-semibold ${sideColor}">Completed — ${escapeHTML(winTeam?.name)}${ballot.isWalkover ? ' (Walkover)' : ''}</span>`;
+                          }
+
+                          return `
+                            <tr class="hover:bg-dove transition">
+                              <td class="py-3.5 pr-4 whitespace-nowrap">
+                                <span class="font-semibold text-navy">${escapeHTML(rm.roomName)}</span>
+                                ${rm.roomLink ? `
+                                  <span class="text-slate-300 mx-1.5">&middot;</span>
+                                  <a href="${escapeHTML(rm.roomLink)}" target="_blank" rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-0.5 text-xs font-semibold text-govteal hover:text-navy underline-offset-2 hover:underline">
+                                    Join &#8599;
+                                  </a>
+                                ` : ''}
+                              </td>
+                              <td class="py-3.5 px-4 font-medium text-navy">${escapeHTML(gov?.name)}</td>
+                              <td class="py-3.5 px-4 font-medium text-navy">${escapeHTML(opp?.name)}</td>
+                              <td class="py-3.5 px-4 text-xs text-slate-600">
+                                <span class="font-semibold text-navy">${escapeHTML(chair?.name)}</span> <span class="text-slate-400">(Chair)</span>${panels.length ? ', ' + panels.map(p => escapeHTML(p.name)).join(', ') : ''}
+                              </td>
+                              <td class="py-3.5 pl-4 text-right whitespace-nowrap">${statusCell}</td>
+                            </tr>
+                          `;
+                        }).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              `;
+            }).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      if (currentView === 'team') { main.innerHTML = renderTeamTabHTML(pub, false); return; }
+      if (currentView === 'speaker') { main.innerHTML = renderSpeakerTabHTML(pub, false); return; }
+      if (currentView === 'reply') { main.innerHTML = renderReplyTabHTML(pub, false); return; }
+      if (currentView === 'ia') { main.innerHTML = renderIaTabHTML(pub, false); return; }
+      if (currentView === 'open_break') { main.innerHTML = renderOpenBreakHTML(pub, false); return; }
+      if (currentView === 'motions') { main.innerHTML = renderMotionStatsHTML(pub, false); return; }
+    }
+
+    /* =========================================================================
+     * 8. SHARED EDITORIAL STANDINGS & TABBYCAT MOTION STATS RENDERERS
+     * Exact Order: Team Tab → Speaker Tab → Reply Tab → IA Tab → Open Break
+     * ========================================================================= */
+
+    function renderStandingsHeader(title, subtitle, portalContext, activeKey) {
+      const items = [
+        ['team', 'Team Tab'],
+        ['speaker', 'Speaker Tab'],
+        ['reply', 'Reply Tab'],
+        ['ia', 'IA Tab'],
+        ['open_break', 'Open Break']
+      ];
+      return `
+        <div class="border-b border-slate-200 pb-4 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-navy">${title}</h1>
+            <p class="text-xs text-slate-500 mt-1">${subtitle}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+            ${items.map(([key, label]) => `
+              <button onclick="switchRoute('${portalContext}', '${key}')"
+                class="pb-1 border-b-2 transition ${activeKey === key ? 'border-navy text-navy font-semibold' : 'border-transparent text-slate-500 hover:text-navy'}">
+                ${label}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTeamTabHTML(data, isAdmin) {
+      const portal = isAdmin ? 'admin' : 'public';
+      return `
+        <div class="space-y-6 animate-fade">
+          ${renderStandingsHeader(
+            'Team Standings',
+            `Ranked by Wins, Total Score, and Margin. Shaded rows indicate Open Break Top ${data.breakCount}.`,
+            portal, 'team'
+          )}
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[640px] tabular-nums">
+              <thead>
+                <tr class="border-b border-slate-300 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <th class="py-3 pr-4 w-16">Rank</th>
+                  <th class="py-3 px-4">Team</th>
+                  <th class="py-3 px-4">Institution</th>
+                  <th class="py-3 px-4 text-right">Wins</th>
+                  <th class="py-3 px-4 text-right">Score</th>
+                  <th class="py-3 pl-4 text-right">Margin</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-sm">
+                ${data.teamTab.length ? data.teamTab.map(t => `
+                  <tr class="${t.isBreaking ? 'bg-ice-soft hover:bg-ice/60' : 'hover:bg-dove'} transition">
+                    <td class="py-3.5 pr-4 font-semibold text-navy">${t.rank}</td>
+                    <td class="py-3.5 px-4 font-semibold text-navy">
+                      ${escapeHTML(t.name)}
+                      ${t.isBreaking ? '<span class="ml-2 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-white/80 text-slatepdf border border-ice">Break</span>' : ''}
+                    </td>
+                    <td class="py-3.5 px-4 text-slate-600">${escapeHTML(t.institution)}</td>
+                    <td class="py-3.5 px-4 text-right font-bold text-navy">${t.wins}</td>
+                    <td class="py-3.5 px-4 text-right text-slate-800 font-medium">${t.totalScore}</td>
+                    <td class="py-3.5 pl-4 text-right font-medium ${t.margin > 0 ? 'text-govteal' : t.margin < 0 ? 'text-oppcrimson' : 'text-slate-500'}">
+                      ${t.margin > 0 ? '+' + t.margin : t.margin}
+                    </td>
+                  </tr>
+                `).join('') : '<tr><td colspan="6" class="py-10 text-center text-sm text-slate-400">No teams registered yet.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSpeakerTabHTML(data, isAdmin) {
+      const portal = isAdmin ? 'admin' : 'public';
+      return `
+        <div class="space-y-6 animate-fade">
+          ${renderStandingsHeader(
+            'Speaker Tab',
+            'Substantive speeches only (70–80 integer scale). Walkover rooms excluded.',
+            portal, 'speaker'
+          )}
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[660px] tabular-nums">
+              <thead>
+                <tr class="border-b border-slate-300 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <th class="py-3 pr-4 w-16">Rank</th>
+                  <th class="py-3 px-4">Speaker</th>
+                  <th class="py-3 px-4">Team</th>
+                  <th class="py-3 px-4">Institution</th>
+                  <th class="py-3 px-4 text-right">Speeches</th>
+                  <th class="py-3 px-4 text-right">Total</th>
+                  <th class="py-3 pl-4 text-right">Average</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-sm">
+                ${data.speakerTab.length ? data.speakerTab.map(s => `
+                  <tr class="hover:bg-dove transition">
+                    <td class="py-3.5 pr-4 font-semibold text-navy">${s.rank}</td>
+                    <td class="py-3.5 px-4 font-semibold text-navy">${escapeHTML(s.speakerName)}</td>
+                    <td class="py-3.5 px-4 text-slate-700">${escapeHTML(s.teamName)}</td>
+                    <td class="py-3.5 px-4 text-slate-500 text-xs">${escapeHTML(s.institution)}</td>
+                    <td class="py-3.5 px-4 text-right text-slate-600">${s.speeches}</td>
+                    <td class="py-3.5 px-4 text-right font-bold text-navy">${s.speeches ? s.totalScore : '—'}</td>
+                    <td class="py-3.5 pl-4 text-right text-slate-800">${s.speeches ? s.avgScore.toFixed(2) : '—'}</td>
+                  </tr>
+                `).join('') : '<tr><td colspan="7" class="py-10 text-center text-sm text-slate-400">No speaker scores available yet.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderReplyTabHTML(data, isAdmin) {
+      const portal = isAdmin ? 'admin' : 'public';
+      return `
+        <div class="space-y-6 animate-fade">
+          ${renderStandingsHeader(
+            'Reply Tab',
+            'Reply speeches by 1st or 2nd speakers only (35–40 integer scale). Walkover rooms excluded.',
+            portal, 'reply'
+          )}
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[660px] tabular-nums">
+              <thead>
+                <tr class="border-b border-slate-300 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <th class="py-3 pr-4 w-16">Rank</th>
+                  <th class="py-3 px-4">Speaker</th>
+                  <th class="py-3 px-4">Team</th>
+                  <th class="py-3 px-4">Institution</th>
+                  <th class="py-3 px-4 text-right">Replies</th>
+                  <th class="py-3 px-4 text-right">Total</th>
+                  <th class="py-3 pl-4 text-right">Average</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-sm">
+                ${data.replyTab.length ? data.replyTab.map(s => `
+                  <tr class="hover:bg-dove transition">
+                    <td class="py-3.5 pr-4 font-semibold text-navy">${s.rank}</td>
+                    <td class="py-3.5 px-4 font-semibold text-navy">${escapeHTML(s.speakerName)}</td>
+                    <td class="py-3.5 px-4 text-slate-700">${escapeHTML(s.teamName)}</td>
+                    <td class="py-3.5 px-4 text-slate-500 text-xs">${escapeHTML(s.institution)}</td>
+                    <td class="py-3.5 px-4 text-right text-slate-600">${s.replies}</td>
+                    <td class="py-3.5 px-4 text-right font-bold text-navy">${s.totalScore}</td>
+                    <td class="py-3.5 pl-4 text-right text-slate-800">${s.avgScore.toFixed(2)}</td>
+                  </tr>
+                `).join('') : '<tr><td colspan="7" class="py-10 text-center text-sm text-slate-400">No reply speeches recorded for visible rounds yet.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderIaTabHTML(data, isAdmin) {
+      const portal = isAdmin ? 'admin' : 'public';
+      return `
+        <div class="space-y-6 animate-fade">
+          ${renderStandingsHeader(
+            'IA Tab',
+            'Adjudicator performance ratings on a strict 1–10 scale from Chair e-ballots and Core evaluations.',
+            portal, 'ia'
+          )}
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[640px] tabular-nums">
+              <thead>
+                <tr class="border-b border-slate-300 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <th class="py-3 pr-4 w-16">Rank</th>
+                  <th class="py-3 px-4">Adjudicator</th>
+                  <th class="py-3 px-4">Type</th>
+                  <th class="py-3 px-4 text-right">Rounds (Chair / Panel)</th>
+                  <th class="py-3 pl-4 text-right">Avg Rating (/10)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-sm">
+                ${data.iaTab.length ? data.iaTab.map(j => `
+                  <tr class="hover:bg-dove transition">
+                    <td class="py-3.5 pr-4 font-semibold text-navy">${j.rank}</td>
+                    <td class="py-3.5 px-4">
+                      <span class="font-semibold text-navy">${escapeHTML(j.name)}</span>
+                      <span class="block text-xs text-slate-500">${escapeHTML(j.institution)}</span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      ${j.isIA
+                        ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-ice-soft text-slatepdf border border-ice">IA</span>'
+                        : '<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Institutional</span>'
+                      }
+                    </td>
+                    <td class="py-3.5 px-4 text-right text-slate-700">${j.roundsChaired} Chair / ${j.roundsPaneled} Panel</td>
+                    <td class="py-3.5 pl-4 text-right font-bold text-navy">
+                      ${j.scoreCount ? `${j.avgScore.toFixed(2)} <span class="text-xs font-normal text-slate-400">(${j.scoreCount})</span>` : '<span class="text-slate-400 font-normal">—</span>'}
+                    </td>
+                  </tr>
+                `).join('') : '<tr><td colspan="5" class="py-10 text-center text-sm text-slate-400">No adjudicators registered yet.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOpenBreakHTML(data, isAdmin) {
+      const portal = isAdmin ? 'admin' : 'public';
+      return `
+        <div class="space-y-6 animate-fade">
+          ${renderStandingsHeader(
+            `Open Break (Top ${data.breakCount})`,
+            `Teams advancing to elimination rounds based on ${isAdmin ? 'true internal' : 'published'} standings.`,
+            portal, 'open_break'
+          )}
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[640px] tabular-nums">
+              <thead>
+                <tr class="border-b border-slate-300 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <th class="py-3 pr-4 w-20">Seed</th>
+                  <th class="py-3 px-4">Breaking Team</th>
+                  <th class="py-3 px-4">Institution</th>
+                  <th class="py-3 px-4 text-right">Wins</th>
+                  <th class="py-3 px-4 text-right">Score</th>
+                  <th class="py-3 pl-4 text-right">Margin</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-sm">
+                ${data.openBreak.length ? data.openBreak.map(t => `
+                  <tr class="bg-ice-soft hover:bg-ice/60 transition">
+                    <td class="py-3.5 pr-4 font-bold text-navy">#${t.rank}</td>
+                    <td class="py-3.5 px-4 font-bold text-navy">
+                      ${escapeHTML(t.name)}
+                      <span class="ml-2 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-white text-slatepdf border border-ice">Advancing</span>
+                    </td>
+                    <td class="py-3.5 px-4 text-slate-700">${escapeHTML(t.institution)}</td>
+                    <td class="py-3.5 px-4 text-right font-bold text-navy">${t.wins}</td>
+                    <td class="py-3.5 px-4 text-right font-medium text-slate-800">${t.totalScore}</td>
+                    <td class="py-3.5 pl-4 text-right font-semibold ${t.margin > 0 ? 'text-govteal' : t.margin < 0 ? 'text-oppcrimson' : 'text-slate-500'}">
+                      ${t.margin > 0 ? '+' + t.margin : t.margin}
+                    </td>
+                  </tr>
+                `).join('') : '<tr><td colspan="6" class="py-10 text-center text-sm text-slate-400">No teams available for Open Break yet.</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMotionStatsHTML(data, isAdmin) {
+      return `
+        <div class="space-y-8 animate-fade">
+          <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-navy">Motion Statistics</h1>
+            <p class="text-xs text-slate-500">Exact two-tailed Binomial test (H&#8320;: p = 0.5) &middot; Walkovers excluded</p>
+          </div>
+
+          <div class="divide-y divide-slate-200">
+            ${data.motionStats.length === 0 ? `
+              <div class="py-12 text-center text-sm text-slate-400">No motions recorded yet.</div>
+            ` : data.motionStats.map(m => `
+              <article class="py-7 first:pt-2 space-y-5">
+                <div class="flex items-center justify-center gap-2">
+                  <span class="px-3 py-1 rounded bg-slate-500 text-white text-xs font-semibold tracking-wide">Round ${m.roundNum}</span>
+                  ${m.isSilent && isAdmin ? '<span class="px-2.5 py-1 rounded bg-ice-soft text-slatepdf border border-ice text-[11px] font-semibold uppercase tracking-wider">Silent · Admin View</span>' : ''}
+                </div>
+
+                <div class="border-t border-slate-200"></div>
+
+                <h2 class="text-center font-editorial text-lg sm:text-xl md:text-[22px] font-bold text-navy leading-snug max-w-4xl mx-auto px-2">
+                  ${escapeHTML(m.motion)}${m.category ? ` <span class="font-sans font-normal text-slate-400 text-base sm:text-lg">(${escapeHTML(m.category)})</span>` : ''}
+                </h2>
+
+                ${m.hidden ? `
+                  <div class="w-full h-9 rounded bg-slate-100 border border-slate-200 flex items-center justify-center text-xs font-medium text-slate-500">
+                    Silent Round — Statistics withheld until published
+                  </div>
+                ` : m.debated === 0 ? `
+                  <div class="space-y-2">
+                    <div class="w-full h-[34px] rounded bg-slate-100 border border-slate-200 flex items-center justify-center text-xs text-slate-500">
+                      No debated non-walkover rooms recorded yet
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold uppercase tracking-wide tabular-nums">
+                      <div class="flex items-center gap-3">
+                        <span class="text-govteal">0 GOV WINS</span>
+                        <span class="text-oppcrimson">0 OPP WINS</span>
+                        ${m.walkoverExcluded > 0 ? `<span class="text-slate-400 font-semibold">&bull; ${m.walkoverExcluded} WALKOVER EXCLUDED</span>` : ''}
+                      </div>
+                      <span class="text-slate-400 font-semibold">${m.balanceLabel}</span>
+                    </div>
+                  </div>
+                ` : `
+                  <div class="space-y-2">
+                    <div class="w-full h-[34px] rounded overflow-hidden flex bg-slate-200 tabular-nums">
+                      ${m.govPct > 0 ? `
+                        <div style="width: ${m.govPct}%" class="bg-govteal h-full flex items-center justify-center text-white text-xs font-semibold transition-all duration-300">
+                          ${m.govPct >= 8 ? m.govPct + '%' : ''}
+                        </div>
+                      ` : ''}
+                      ${m.oppPct > 0 ? `
+                        <div style="width: ${m.oppPct}%" class="bg-oppcrimson h-full flex items-center justify-center text-white text-xs font-semibold transition-all duration-300">
+                          ${m.oppPct >= 8 ? m.oppPct + '%' : ''}
+                        </div>
+                      ` : ''}
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold uppercase tracking-wide tabular-nums">
+                      <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1">
+                        <span class="text-govteal">${m.govWins} GOV ${m.govWins === 1 ? 'WIN' : 'WINS'}</span>
+                        <span class="text-oppcrimson">${m.oppWins} OPP ${m.oppWins === 1 ? 'WIN' : 'WINS'}</span>
+                        ${m.walkoverExcluded > 0 ? `<span class="text-slate-400 font-semibold">&bull; ${m.walkoverExcluded} WALKOVER${m.walkoverExcluded > 1 ? 'S' : ''} EXCLUDED</span>` : ''}
+                      </div>
+                      <span class="text-slate-500 font-semibold">${m.balanceLabel}</span>
+                    </div>
+                  </div>
+                `}
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+     * 9. JUDGE E-BALLOT PORTAL (CENTERED CREST + DOUBLE PIN + PRIVACY LOCK)
+     * ========================================================================= */
+
+    function renderJudgePortal(main) {
+      if (!judgeSession) {
+        main.innerHTML = `
+          <div class="max-w-md mx-auto py-4 sm:py-8 animate-fade">
+            <div class="bg-white border border-slate-200 rounded-lg p-7 sm:p-8 space-y-6">
+              <div class="flex flex-col items-center text-center space-y-3">
+                ${getPdfLogoSvg(106)}
+                <div>
+                  <h1 class="font-editorial text-2xl font-bold text-navy">Judge E-Ballot Portal</h1>
+                  <p class="text-xs text-slate-500 mt-1">Enter your personal 6-digit Chair PIN to access pending room ballots.</p>
+                </div>
+              </div>
+
+              <form onsubmit="handleJudgePinLogin(event)" class="space-y-4">
+                <div>
+                  <label for="judgePinInput" class="block text-xs font-semibold text-slate-700 mb-1.5">6-Digit Personal Judge PIN</label>
+                  <input id="judgePinInput" type="password" inputmode="numeric" maxlength="6" autocomplete="off" required
+                    placeholder="••••••"
+                    class="w-full rounded-md border border-slate-300 px-4 py-2.5 text-center font-mono text-lg tracking-[0.35em] focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy" />
+                </div>
+                <div id="judgePinErr" class="hidden text-xs font-semibold text-oppcrimson bg-rose-50 border border-rose-200 rounded-md px-3 py-2"></div>
+                <button type="submit" class="w-full py-2.5 rounded-md bg-navy hover:bg-navy-light text-white text-sm font-semibold transition">
+                  Open Assigned Ballot
+                </button>
+              </form>
+
+              <div class="pt-4 border-t border-slate-200 space-y-2.5">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 text-center">Demo Chair PINs (Pending Round 2)</p>
+                <div class="flex flex-wrap justify-center gap-2">
+                  <button type="button" onclick="quickFillJudgePin('222222')"
+                    class="px-3 py-1.5 rounded bg-ice-soft hover:bg-ice text-navy text-xs font-medium border border-ice transition">
+                    <span class="font-mono font-bold">222222</span> · Farzana (R2)
+                  </button>
+                  <button type="button" onclick="quickFillJudgePin('333333')"
+                    class="px-3 py-1.5 rounded bg-ice-soft hover:bg-ice text-navy text-xs font-medium border border-ice transition">
+                    <span class="font-mono font-bold">333333</span> · Mahmudul (R2)
+                  </button>
+                </div>
+                <p class="text-[11px] text-slate-400 text-center">Double PIN confirmation required on submit. Ballots lock immediately.</p>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const judge = getJudge(judgeSession.judgeId);
+      if (!judge || String(judge.pin) !== String(judgeSession.pin)) {
+        judgeSession = null;
+        renderJudgePortal(main);
+        return;
+      }
+
+      const pendingRooms = state.rooms
+        .filter(rm => rm.chairId === judge.id && !getBallotByRoom(rm.id))
+        .sort((a, b) => (getRound(a.roundId)?.roundNum || 0) - (getRound(b.roundId)?.roundNum || 0));
+
+      let html = `
+        <div class="max-w-3xl mx-auto space-y-6 animate-fade">
+          <div class="border-b border-slate-200 pb-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-slatepdf">Authenticated Chair Session</p>
+              <h1 class="font-editorial text-2xl font-bold text-navy mt-0.5">${escapeHTML(judge.name)}</h1>
+              <p class="text-xs text-slate-500">${escapeHTML(judge.institution)} &middot; ${pendingRooms.length} pending room${pendingRooms.length === 1 ? '' : 's'}</p>
+            </div>
+            <button onclick="judgeSignOut()" class="px-3.5 py-1.5 rounded-md border border-slate-300 hover:border-navy text-xs font-semibold text-slate-700 hover:text-navy transition">
+              Sign Out
+            </button>
+          </div>
+      `;
+
+      if (judgeSession.justSubmittedRoomLabel) {
+        html += `
+          <div class="border border-ice bg-ice-soft rounded-lg p-6 text-center space-y-2">
+            <p class="text-xs font-bold uppercase tracking-widest text-slatepdf">Ballot Submitted &amp; Locked</p>
+            <h2 class="font-editorial text-xl font-bold text-navy">${escapeHTML(judgeSession.justSubmittedRoomLabel)}</h2>
+            <p class="text-xs sm:text-sm text-slate-700 max-w-xl mx-auto leading-relaxed">
+              All standings (Team, Speaker, Reply, IA, Open Break) and Motion Statistics have been recalculated automatically. For confidentiality, submitted ballot details are only accessible to Tab Administrators.
+            </p>
+          </div>
+        `;
+      }
+
+      if (pendingRooms.length === 0) {
+        html += `
+          <div class="border border-slate-200 rounded-lg p-8 text-center space-y-3">
+            <h2 class="font-editorial text-xl font-bold text-navy">No Pending Ballots</h2>
+            <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
+              You have no unsubmitted Chair assignments right now. Submitted ballots are permanently locked and removed from this portal.
+            </p>
+            <div class="pt-2">
+              <button onclick="judgeSignOut()" class="px-4 py-2 rounded-md bg-navy hover:bg-navy-light text-white text-xs font-semibold transition">Return to PIN Login</button>
+            </div>
+          </div>
+        `;
+      } else {
+        html += pendingRooms.map(rm => buildJudgeBallotFormHTML(rm)).join('');
+      }
+
+      html += '</div>';
+      main.innerHTML = html;
+    }
+
+    function buildJudgeBallotFormHTML(rm) {
+      const rnd = getRound(rm.roundId);
+      const gov = getTeam(rm.govTeamId);
+      const opp = getTeam(rm.oppTeamId);
+      const panels = (rm.panelistIds || []).map(pid => getJudge(pid)).filter(Boolean);
+
+      return `
+        <div class="border border-slate-200 rounded-lg bg-white overflow-hidden">
+          <div class="px-6 py-4 bg-dove border-b border-slate-200 space-y-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slatepdf">Round ${rnd.roundNum}</span>
+                <span class="text-slate-300">&middot;</span>
+                <span class="text-sm font-bold text-navy">${escapeHTML(rm.roomName)}</span>
+              </div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-ice-soft text-slatepdf border border-ice">Pending Submission</span>
+            </div>
+            <p class="text-xs text-slate-600"><strong class="text-navy">Motion:</strong> ${escapeHTML(rnd.motion)}${rnd.category ? ` <span class="text-slate-400">(${escapeHTML(rnd.category)})</span>` : ''}</p>
+          </div>
+
+          <div class="p-6 space-y-6">
+            <div id="jb-err-${rm.id}" class="hidden rounded-md bg-rose-50 border border-rose-300 px-4 py-3 text-xs text-oppcrimson space-y-1"></div>
+
+            <label class="flex items-start gap-3 pb-4 border-b border-slate-200 cursor-pointer">
+              <input type="checkbox" id="jb-wo-${rm.id}" onchange="toggleJudgeWalkover(${rm.id})" class="mt-0.5 w-4 h-4 rounded border-slate-300 text-navy focus:ring-navy" />
+              <span class="text-xs text-slate-700 leading-relaxed">
+                <strong class="text-navy block">Walkover / Absent Team</strong>
+                Check if one team did not attend. Relaxes 70–80 &amp; 35–40 requirements and records default walkover win (75&times;3 + 38 vs 0; excluded from Speaker Tab, Reply Tab &amp; Motion Stats).
+              </span>
+            </label>
+
+            <div id="jb-scores-wrap-${rm.id}" class="grid grid-cols-1 md:grid-cols-2 gap-6 transition-opacity">
+              <!-- Government -->
+              <div class="space-y-3">
+                <div class="flex items-baseline justify-between border-b border-slate-200 pb-2">
+                  <div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-govteal block">Government</span>
+                    <h3 class="text-base font-bold text-navy">${escapeHTML(gov.name)}</h3>
+                  </div>
+                  <div class="text-right tabular-nums">
+                    <span class="text-[10px] uppercase text-slate-400 block">Total</span>
+                    <span id="jb-gtot-${rm.id}" class="text-lg font-bold text-govteal">0</span>
+                  </div>
+                </div>
+                <p class="text-[11px] text-slate-500">Main Speakers (Strict integers: 70–80)</p>
+                <div class="divide-y divide-slate-100">
+                  ${[gov.speaker1, gov.speaker2, gov.speaker3].map((sp, i) => `
+                    <div class="py-2 flex items-center justify-between gap-2">
+                      <label for="jb-gs${i + 1}-${rm.id}" class="text-xs font-medium text-slate-800">${i + 1}. ${escapeHTML(sp)}</label>
+                      <input id="jb-gs${i + 1}-${rm.id}" type="number" step="1" min="70" max="80" oninput="updateJudgeLiveTotals(${rm.id})"
+                        placeholder="70–80" class="w-20 rounded border border-slate-300 px-2 py-1 text-center text-xs font-semibold tabular-nums focus:outline-none focus:border-navy" />
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="pt-2 border-t border-slate-200 space-y-1.5">
+                  <p class="text-[11px] text-slate-500">Reply Speech (Strict integer: 35–40 &middot; Speaker 1 or 2 only)</p>
+                  <div class="flex items-center gap-2">
+                    <select id="jb-grs-${rm.id}" class="flex-1 rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium focus:outline-none focus:border-navy">
+                      <option value="${escapeHTML(gov.speaker1)}">${escapeHTML(gov.speaker1)} (1st)</option>
+                      <option value="${escapeHTML(gov.speaker2)}">${escapeHTML(gov.speaker2)} (2nd)</option>
+                    </select>
+                    <input id="jb-gr-${rm.id}" type="number" step="1" min="35" max="40" oninput="updateJudgeLiveTotals(${rm.id})"
+                      placeholder="35–40" class="w-20 rounded border border-slate-300 px-2 py-1.5 text-center text-xs font-semibold tabular-nums focus:outline-none focus:border-navy" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Opposition -->
+              <div class="space-y-3">
+                <div class="flex items-baseline justify-between border-b border-slate-200 pb-2">
+                  <div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-oppcrimson block">Opposition</span>
+                    <h3 class="text-base font-bold text-navy">${escapeHTML(opp.name)}</h3>
+                  </div>
+                  <div class="text-right tabular-nums">
+                    <span class="text-[10px] uppercase text-slate-400 block">Total</span>
+                    <span id="jb-otot-${rm.id}" class="text-lg font-bold text-oppcrimson">0</span>
+                  </div>
+                </div>
+                <p class="text-[11px] text-slate-500">Main Speakers (Strict integers: 70–80)</p>
+                <div class="divide-y divide-slate-100">
+                  ${[opp.speaker1, opp.speaker2, opp.speaker3].map((sp, i) => `
+                    <div class="py-2 flex items-center justify-between gap-2">
+                      <label for="jb-os${i + 1}-${rm.id}" class="text-xs font-medium text-slate-800">${i + 1}. ${escapeHTML(sp)}</label>
+                      <input id="jb-os${i + 1}-${rm.id}" type="number" step="1" min="70" max="80" oninput="updateJudgeLiveTotals(${rm.id})"
+                        placeholder="70–80" class="w-20 rounded border border-slate-300 px-2 py-1 text-center text-xs font-semibold tabular-nums focus:outline-none focus:border-navy" />
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="pt-2 border-t border-slate-200 space-y-1.5">
+                  <p class="text-[11px] text-slate-500">Reply Speech (Strict integer: 35–40 &middot; Speaker 1 or 2 only)</p>
+                  <div class="flex items-center gap-2">
+                    <select id="jb-ors-${rm.id}" class="flex-1 rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium focus:outline-none focus:border-navy">
+                      <option value="${escapeHTML(opp.speaker1)}">${escapeHTML(opp.speaker1)} (1st)</option>
+                      <option value="${escapeHTML(opp.speaker2)}">${escapeHTML(opp.speaker2)} (2nd)</option>
+                    </select>
+                    <input id="jb-or-${rm.id}" type="number" step="1" min="35" max="40" oninput="updateJudgeLiveTotals(${rm.id})"
+                      placeholder="35–40" class="w-20 rounded border border-slate-300 px-2 py-1.5 text-center text-xs font-semibold tabular-nums focus:outline-none focus:border-navy" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-200 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-navy">Winning Side *</span>
+                <span id="jb-margin-${rm.id}" class="text-xs font-semibold text-slate-500 tabular-nums">Margin: 0</span>
+              </div>
+              <div class="flex flex-wrap gap-6 text-sm">
+                <label class="flex items-center gap-2 cursor-pointer font-semibold text-govteal">
+                  <input type="radio" name="jb-win-${rm.id}" value="gov" class="w-4 h-4 text-govteal" />
+                  Government (${escapeHTML(gov.name)})
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer font-semibold text-oppcrimson">
+                  <input type="radio" name="jb-win-${rm.id}" value="opp" class="w-4 h-4 text-oppcrimson" />
+                  Opposition (${escapeHTML(opp.name)})
+                </label>
+              </div>
+            </div>
+
+            ${panels.length ? `
+              <div class="pt-4 border-t border-slate-200 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-navy">Panelist / IA Rating (Strict Integer 1–10) *</span>
+                  <span class="text-[11px] text-slatepdf">Auto-updates IA Tab</span>
+                </div>
+                <div class="divide-y divide-slate-100">
+                  ${panels.map(p => `
+                    <div class="py-2 flex items-center justify-between gap-2">
+                      <span class="text-xs font-medium text-slate-800">${escapeHTML(p.name)} <span class="text-slate-400">(${escapeHTML(p.institution)})</span></span>
+                      <input id="jb-ia-${rm.id}-${p.id}" type="number" step="1" min="1" max="10" placeholder="1–10"
+                        class="w-20 rounded border border-slate-300 px-2 py-1 text-center text-xs font-semibold tabular-nums focus:outline-none focus:border-navy" />
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div class="flex-1">
+                <label for="jb-cpin-${rm.id}" class="block text-xs font-bold uppercase tracking-wider text-navy mb-1">Double PIN Confirmation *</label>
+                <p class="text-[11px] text-slate-500 mb-2">Re-enter your 6-digit Judge PIN to verify and permanently lock this ballot.</p>
+                <input id="jb-cpin-${rm.id}" type="password" inputmode="numeric" maxlength="6" placeholder="Re-enter 6-digit PIN"
+                  class="w-full sm:w-56 rounded-md border border-slate-300 px-3 py-2 text-center font-mono text-sm tracking-[0.25em] focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy" />
+              </div>
+              <button type="button" onclick="submitJudgeBallot(${rm.id})"
+                class="px-6 py-2.5 rounded-md bg-navy hover:bg-navy-light text-white text-xs sm:text-sm font-semibold transition shrink-0">
+                Confirm &amp; Lock Ballot
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function quickFillJudgePin(pin) {
+      document.getElementById('judgePinInput').value = pin;
+      handleJudgePinLogin();
+    }
+
+    function handleJudgePinLogin(event) {
+      if (event) event.preventDefault();
+      const pin = (document.getElementById('judgePinInput')?.value || '').trim();
+      const err = document.getElementById('judgePinErr');
+      if (err) err.classList.add('hidden');
+
+      const judge = state.judges.find(j => String(j.pin) === pin);
+      if (!judge) {
+        if (err) {
+          err.textContent = 'Invalid 6-digit PIN. Please check your personal Judge PIN and try again.';
+          err.classList.remove('hidden');
+        }
+        return;
+      }
+
+      judgeSession = { judgeId: judge.id, pin: judge.pin, justSubmittedRoomLabel: null };
+      renderApp();
+    }
+
+    function judgeSignOut() {
+      judgeSession = null;
+      renderApp();
+    }
+
+    function toggleJudgeWalkover(roomId) {
+      const checked = document.getElementById(`jb-wo-${roomId}`).checked;
+      const wrap = document.getElementById(`jb-scores-wrap-${roomId}`);
+      wrap.classList.toggle('opacity-40', checked);
+      wrap.classList.toggle('pointer-events-none', checked);
+    }
+
+    function updateJudgeLiveTotals(roomId) {
+      const num = id => { const v = parseStrictInt(document.getElementById(id)?.value); return v === null ? 0 : v; };
+      const gTot = num(`jb-gs1-${roomId}`) + num(`jb-gs2-${roomId}`) + num(`jb-gs3-${roomId}`) + num(`jb-gr-${roomId}`);
+      const oTot = num(`jb-os1-${roomId}`) + num(`jb-os2-${roomId}`) + num(`jb-os3-${roomId}`) + num(`jb-or-${roomId}`);
+      document.getElementById(`jb-gtot-${roomId}`).textContent = gTot;
+      document.getElementById(`jb-otot-${roomId}`).textContent = oTot;
+      const diff = Math.abs(gTot - oTot);
+      document.getElementById(`jb-margin-${roomId}`).textContent =
+        gTot > oTot ? `Margin: Gov +${diff}` : oTot > gTot ? `Margin: Opp +${diff}` : 'Margin: 0';
+    }
+
+    function submitJudgeBallot(roomId) {
+      if (!judgeSession) return;
+      const rm = getRoom(roomId);
+      const chair = getJudge(rm?.chairId);
+      const errBox = document.getElementById(`jb-err-${roomId}`);
+      errBox.classList.add('hidden');
+
+      if (!rm || !chair || chair.id !== judgeSession.judgeId) {
+        showToast('Unauthorized ballot submission.', 'error');
+        return;
+      }
+      if (getBallotByRoom(roomId)) {
+        showToast('This ballot is already submitted and locked.', 'error');
+        renderApp();
+        return;
+      }
+
+      const cpin = (document.getElementById(`jb-cpin-${roomId}`)?.value || '').trim();
+      if (!cpin || cpin !== String(judgeSession.pin) || cpin !== String(chair.pin)) {
+        errBox.innerHTML = '<p class="font-bold">Double PIN verification failed:</p><p>Re-entered PIN does not match your 6-digit Judge PIN.</p>';
+        errBox.classList.remove('hidden');
+        errBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
+
+      const iaScores = {};
+      (rm.panelistIds || []).forEach(pid => {
+        iaScores[String(pid)] = document.getElementById(`jb-ia-${roomId}-${pid}`)?.value;
+      });
+
+      const payload = {
+        winner: document.querySelector(`input[name="jb-win-${roomId}"]:checked`)?.value || '',
+        isWalkover: document.getElementById(`jb-wo-${roomId}`).checked,
+        govS1: document.getElementById(`jb-gs1-${roomId}`).value,
+        govS2: document.getElementById(`jb-gs2-${roomId}`).value,
+        govS3: document.getElementById(`jb-gs3-${roomId}`).value,
+        govReplySpeaker: document.getElementById(`jb-grs-${roomId}`).value,
+        govReply: document.getElementById(`jb-gr-${roomId}`).value,
+        oppS1: document.getElementById(`jb-os1-${roomId}`).value,
+        oppS2: document.getElementById(`jb-os2-${roomId}`).value,
+        oppS3: document.getElementById(`jb-os3-${roomId}`).value,
+        oppReplySpeaker: document.getElementById(`jb-ors-${roomId}`).value,
+        oppReply: document.getElementById(`jb-or-${roomId}`).value,
+        iaScores
+      };
+
+      const res = validateBallotPayload(rm, payload);
+      if (!res.valid) {
+        errBox.innerHTML = `<p class="font-bold">Please fix the following before submitting:</p><ul class="list-disc list-inside space-y-0.5">${res.errors.map(e => `<li>${escapeHTML(e)}</li>`).join('')}</ul>`;
+        errBox.classList.remove('hidden');
+        errBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
+
+      const rnd = getRound(rm.roundId);
+      const gov = getTeam(rm.govTeamId);
+      const opp = getTeam(rm.oppTeamId);
+      const p = res.parsed;
+      const now = new Date().toISOString();
+
+      createSnapshot(`Before E-Ballot — Round ${rnd.roundNum} ${rm.roomName}`);
+      const newBallotId = nextId(state.ballots);
+      state.ballots.push({
+        id: newBallotId, roomId: rm.id, winner: p.winner, isWalkover: p.isWalkover,
+        ...p.scores, submittedBy: chair.name, submittedAt: now, updatedAt: now, isEdited: false, editReason: ''
+      });
+
+      p.iaScores.forEach(item => {
+        state.iaScores.push({
+          id: nextId(state.iaScores), ballotId: newBallotId, judgeId: item.judgeId,
+          score: item.score, note: `Round ${rnd.roundNum} ${rm.roomName} (Chair: ${chair.name})`, createdAt: now
+        });
+      });
+
+      const gTot = p.scores.govS1 + p.scores.govS2 + p.scores.govS3 + p.scores.govReply;
+      const oTot = p.scores.oppS1 + p.scores.oppS2 + p.scores.oppS3 + p.scores.oppReply;
+      addAuditLog(
+        'ballot',
+        `E-Ballot Submitted${rnd.isSilent ? ' (Silent Round)' : ''}`,
+        `Round ${rnd.roundNum} · ${rm.roomName} by ${chair.name} — ${p.winner === 'gov' ? gov.name : opp.name} (${p.winner.toUpperCase()} ${gTot}-${oTot}${p.isWalkover ? ' · Walkover' : ''}).`
+      );
+
+      saveState();
+      judgeSession.justSubmittedRoomLabel = `Round ${rnd.roundNum} · ${rm.roomName} (${gov.name} vs ${opp.name})`;
+      showToast('Ballot submitted, locked & all standings recalculated!', 'success');
+      renderApp();
+    }
+
+    /* =========================================================================
+     * 10. ADMIN LOGIN & CONTROL PANEL VIEWS
+     * ========================================================================= */
+
+    function renderAdminLogin(main) {
+      main.innerHTML = `
+        <div class="max-w-md mx-auto py-4 sm:py-8 animate-fade">
+          <div class="bg-white border border-slate-200 rounded-lg p-7 sm:p-8 space-y-6">
+            <div class="flex flex-col items-center text-center space-y-3">
+              ${getPdfLogoSvg(106)}
+              <div>
+                <h1 class="font-editorial text-2xl font-bold text-navy">Tab Administrator Login</h1>
+                <p class="text-xs text-slate-500 mt-1">Manage draws, silent rounds, room links, ballots, and live standings.</p>
+              </div>
+            </div>
+
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+              <div>
+                <label for="admPwdInput" class="block text-xs font-semibold text-slate-700 mb-1.5">Admin Password</label>
+                <input id="admPwdInput" type="password" required placeholder="Enter password (admin123)"
+                  class="w-full rounded-md border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy" />
+              </div>
+              <div id="admPwdErr" class="hidden text-xs font-semibold text-oppcrimson bg-rose-50 border border-rose-200 rounded-md px-3 py-2"></div>
+              <div class="space-y-2">
+                <button type="submit" class="w-full py-2.5 rounded-md bg-navy hover:bg-navy-light text-white text-sm font-semibold transition">Sign In</button>
+                <button type="button" onclick="quickDemoAdminLogin()" class="w-full py-2.5 rounded-md bg-ice-soft hover:bg-ice text-navy border border-ice text-sm font-semibold transition">
+                  Quick Demo Login (admin123)
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleAdminLogin(event) {
+      event.preventDefault();
+      const pwd = document.getElementById('admPwdInput').value;
+      const err = document.getElementById('admPwdErr');
+      if (pwd === state.settings.adminPassword) {
+        adminAuthenticated = true;
+        showToast('Signed in to Tab Admin.', 'success');
+        renderApp();
+      } else {
+        err.textContent = 'Incorrect password. Default demo password is "admin123".';
+        err.classList.remove('hidden');
+      }
+    }
+
+    function quickDemoAdminLogin() {
+      adminAuthenticated = true;
+      showToast('Signed in via Quick Demo Login.', 'success');
+      renderApp();
+    }
+
+    function adminLogout() {
+      adminAuthenticated = false;
+      currentPortal = 'public';
+      currentView = 'draws';
+      showToast('Signed out of Admin Panel.', 'info');
+      renderApp();
+    }
+
+    function renderAdminView(main) {
+      const trueTabs = computeAllTabs(true);
+      if (currentView === 'ballots') { renderAdminBallotsView(main); return; }
+      if (currentView === 'generate_draw') { renderAdminGenerateDrawView(main); return; }
+      if (currentView === 'silent_control') { renderAdminSilentControlView(main); return; }
+      if (currentView === 'room_links') { renderAdminRoomLinksView(main); return; }
+      if (currentView === 'teams') { renderAdminTeamsView(main); return; }
+      if (currentView === 'judges') { renderAdminJudgesView(main); return; }
+
+      if (currentView === 'team') { main.innerHTML = renderTeamTabHTML(trueTabs, true); return; }
+      if (currentView === 'speaker') { main.innerHTML = renderSpeakerTabHTML(trueTabs, true); return; }
+      if (currentView === 'reply') { main.innerHTML = renderReplyTabHTML(trueTabs, true); return; }
+      if (currentView === 'ia') { main.innerHTML = renderIaTabHTML(trueTabs, true); return; }
+      if (currentView === 'open_break') { main.innerHTML = renderOpenBreakHTML(trueTabs, true); return; }
+      if (currentView === 'motions') { main.innerHTML = renderMotionStatsHTML(trueTabs, true); return; }
+
+      if (currentView === 'settings') { renderAdminSettingsView(main); return; }
+      if (currentView === 'snapshots') { renderAdminSnapshotsView(main); return; }
+      if (currentView === 'audit') { renderAdminAuditView(main); return; }
+    }
+
+    /* ---------------- ADMIN: BALLOTS (CHAIR SEARCH + ZERO-RESET OVERRIDE) ---------------- */
+
+    function renderAdminBallotsView(main) {
+      const sortedRounds = [...state.rounds].sort((a, b) => b.roundNum - a.roundNum);
+      main.innerHTML = `
+        <div class="space-y-6 animate-fade">
+          <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-slatepdf">Admin Ballot Ledger</p>
+              <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-navy mt-1">Ballots &amp; Manual Override</h1>
+            </div>
+            <p class="text-xs text-slate-500 tabular-nums">
+              <strong class="text-navy">${state.ballots.length}</strong> of <strong class="text-navy">${state.rooms.length}</strong> rooms submitted
+            </p>
+          </div>
+
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="relative flex-1">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <input id="adminChairSearchInput" type="text" value="${escapeHTML(adminChairSearch)}"
+                oninput="adminChairSearch = this.value; updateAdminBallotsTable();"
+                placeholder="Search by Chair / Core Adjudicator name (e.g. Adnan, Farzana, Mahmudul)..."
+                class="w-full pl-9 pr-4 py-2 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy" />
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <button onclick="adminBallotRoundFilter='all'; renderApp();" class="px-3 py-1.5 rounded-md border transition ${adminBallotRoundFilter === 'all' ? 'bg-navy text-white border-navy font-semibold' : 'border-slate-300 text-slate-600 hover:border-navy'}">All Rounds</button>
+              ${sortedRounds.map(r => `
+                <button onclick="adminBallotRoundFilter=${r.id}; renderApp();" class="px-3 py-1.5 rounded-md border transition ${adminBallotRoundFilter === r.id ? 'bg-navy text-white border-navy font-semibold' : 'border-slate-300 text-slate-600 hover:border-navy'}">
+                  Round ${r.roundNum}${r.isSilent ? ' (Silent)' : ''}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div id="adminBallotsTableWrap" class="overflow-x-auto"></div>
+        </div>
+      `;
+      updateAdminBallotsTable();
+    }
+
+    function updateAdminBallotsTable() {
+      const wrap = document.getElementById('adminBallotsTableWrap');
+      if (!wrap) return;
+      const q = adminChairSearch.trim().toLowerCase();
+
+      const rows = [...state.rooms]
+        .sort((a, b) => ((getRound(b.roundId)?.roundNum || 0) - (getRound(a.roundId)?.roundNum || 0)) || (a.id - b.id))
+        .filter(rm => {
+          if (adminBallotRoundFilter !== 'all' && rm.roundId !== adminBallotRoundFilter) return false;
+          if (!q) return true;
+          const chair = getJudge(rm.chairId);
+          return chair && chair.name.toLowerCase().includes(q);
+        });
+
+      if (!rows.length) {
+        wrap.innerHTML = `<div class="py-12 text-center text-sm text-slate-400 border-t border-slate-200">No ballots found${adminChairSearch ? ` for Chair "${escapeHTML(adminChairSearch)}"` : ''}.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = `
+        <table class="w-full text-left border-collapse min-w-[820px] tabular-nums">
+          <thead>
+            <tr class="border-b border-slate-300 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              <th class="py-3 pr-3 w-24">Round</th>
+              <th class="py-3 px-3">Room &amp; Link</th>
+              <th class="py-3 px-3">Chair Judge</th>
+              <th class="py-3 px-3">Government vs Opposition</th>
+              <th class="py-3 px-3">Status</th>
+              <th class="py-3 pl-3 text-right w-40">Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-sm">
+            ${rows.map(rm => {
+              const rnd = getRound(rm.roundId);
+              const gov = getTeam(rm.govTeamId);
+              const opp = getTeam(rm.oppTeamId);
+              const chair = getJudge(rm.chairId);
+              const b = getBallotByRoom(rm.id);
+              const gTot = b ? b.govS1 + b.govS2 + b.govS3 + b.govReply : null;
+              const oTot = b ? b.oppS1 + b.oppS2 + b.oppS3 + b.oppReply : null;
+
+              let statusHtml = '<span class="text-xs text-slate-400">Pending</span>';
+              if (b && b.isEdited) statusHtml = '<span class="text-xs font-semibold text-amber-700">Overridden</span>';
+              else if (b) statusHtml = '<span class="text-xs font-semibold text-govteal">Submitted</span>';
+
+              return `
+                <tr class="hover:bg-dove transition">
+                  <td class="py-3.5 pr-3 whitespace-nowrap">
+                    <span class="font-semibold text-navy">R${rnd.roundNum}</span>
+                    ${rnd.isSilent ? '<span class="ml-1.5 text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded bg-ice-soft text-slatepdf border border-ice">Silent</span>' : ''}
+                  </td>
+                  <td class="py-3.5 px-3 whitespace-nowrap">
+                    <span class="font-semibold text-navy">${escapeHTML(rm.roomName)}</span>
+                    ${rm.roomLink ? `<a href="${escapeHTML(rm.roomLink)}" target="_blank" rel="noopener noreferrer" class="ml-1.5 text-xs text-govteal hover:underline">Join &#8599;</a>` : ''}
+                    <button onclick="openRoomLinkModal(${rm.id})" class="ml-2 text-[11px] text-slate-400 hover:text-navy underline underline-offset-2">Edit Link</button>
+                  </td>
+                  <td class="py-3.5 px-3 text-xs">
+                    <span class="font-semibold text-navy block">${escapeHTML(chair?.name)}</span>
+                    <span class="font-mono text-slate-400">PIN: ${escapeHTML(chair?.pin)}</span>
+                  </td>
+                  <td class="py-3.5 px-3 text-xs">
+                    <div class="flex items-center gap-2">
+                      <span class="${b && b.winner === 'gov' ? 'font-bold text-govteal' : 'text-slate-700'}">${escapeHTML(gov?.name)}${b ? ` (${gTot})` : ''}</span>
+                      <span class="text-slate-400">vs</span>
+                      <span class="${b && b.winner === 'opp' ? 'font-bold text-oppcrimson' : 'text-slate-700'}">${escapeHTML(opp?.name)}${b ? ` (${oTot})` : ''}</span>
+                      ${b && b.isWalkover ? '<span class="text-[10px] uppercase font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">WO</span>' : ''}
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-3 whitespace-nowrap">${statusHtml}</td>
+                  <td class="py-3.5 pl-3 text-right whitespace-nowrap">
+                    <button onclick="openOverrideModal(${rm.id})"
+                      class="px-3 py-1.5 rounded-md text-xs font-semibold transition ${b ? 'border border-slate-300 text-navy hover:bg-ice-soft hover:border-ice' : 'bg-navy text-white hover:bg-navy-light'}">
+                      ${b ? 'View / Override' : 'Enter Ballot'}
+                    </button>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function openOverrideModal(roomId) {
+      const rm = getRoom(roomId);
+      if (!rm) return;
+      activeOverrideRoomId = roomId;
+
+      const rnd = getRound(rm.roundId);
+      const gov = getTeam(rm.govTeamId);
+      const opp = getTeam(rm.oppTeamId);
+      const chair = getJudge(rm.chairId);
+      const panels = (rm.panelistIds || []).map(pid => getJudge(pid)).filter(Boolean);
+      const b = getBallotByRoom(roomId);
+
+      const existingIa = {};
+      if (b) state.iaScores.filter(s => s.ballotId === b.id).forEach(s => { existingIa[String(s.judgeId)] = s.score; });
+
+      document.getElementById('ovModalLabel').textContent = b ? 'Zero-Reset Admin Manual Override' : 'Admin Direct Ballot Entry';
+      document.getElementById('ovModalTitle').textContent = `Round ${rnd.roundNum} · ${rm.roomName}`;
+      document.getElementById('ovModalSubtitle').textContent = `Chair: ${chair?.name} · ${gov.name} (Gov) vs ${opp.name} (Opp)`;
+
+      document.getElementById('ovModalBody').innerHTML = `
+        <div id="ov-err" class="hidden rounded-md bg-rose-50 border border-rose-300 px-3.5 py-2.5 text-xs text-oppcrimson space-y-1"></div>
+
+        <label class="flex items-center gap-2.5 pb-3 border-b border-slate-200 cursor-pointer text-xs text-slate-700">
+          <input type="checkbox" id="ov-wo" ${b && b.isWalkover ? 'checked' : ''} onchange="toggleOverrideWalkover()" class="w-4 h-4 rounded text-navy" />
+          <span><strong class="text-navy">Walkover / Absent Team</strong> — Default 75&times;3 + 38 vs 0; excluded from Speaker Tab, Reply Tab &amp; Motion Stats.</span>
+        </label>
+
+        <div id="ov-scores-wrap" class="grid grid-cols-1 md:grid-cols-2 gap-6 ${b && b.isWalkover ? 'opacity-40 pointer-events-none' : ''}">
+          <div class="space-y-2.5">
+            <div class="flex items-baseline justify-between border-b border-slate-200 pb-1.5">
+              <span class="text-xs font-bold text-govteal uppercase tracking-wider">Gov: ${escapeHTML(gov.name)}</span>
+              <span id="ov-gtot" class="text-base font-bold text-govteal tabular-nums">0</span>
+            </div>
+            ${[gov.speaker1, gov.speaker2, gov.speaker3].map((sp, i) => `
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="text-slate-800">${i + 1}. ${escapeHTML(sp)}</span>
+                <input id="ov-gs${i + 1}" type="number" step="1" min="70" max="80" value="${b ? b['govS' + (i + 1)] : ''}" oninput="updateOverrideLiveTotals()"
+                  placeholder="70–80" class="w-20 rounded border border-slate-300 px-2 py-1 text-center font-semibold tabular-nums" />
+              </div>
+            `).join('')}
+            <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+              <select id="ov-grs" class="flex-1 rounded border border-slate-300 bg-white px-2 py-1.5 text-xs">
+                <option value="${escapeHTML(gov.speaker1)}" ${b && b.govReplySpeaker === gov.speaker1 ? 'selected' : ''}>${escapeHTML(gov.speaker1)} (1st)</option>
+                <option value="${escapeHTML(gov.speaker2)}" ${b && b.govReplySpeaker === gov.speaker2 ? 'selected' : ''}>${escapeHTML(gov.speaker2)} (2nd)</option>
+              </select>
+              <input id="ov-gr" type="number" step="1" min="35" max="40" value="${b ? b.govReply : ''}" oninput="updateOverrideLiveTotals()"
+                placeholder="35–40" class="w-20 rounded border border-slate-300 px-2 py-1.5 text-center text-xs font-semibold tabular-nums" />
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex items-baseline justify-between border-b border-slate-200 pb-1.5">
+              <span class="text-xs font-bold text-oppcrimson uppercase tracking-wider">Opp: ${escapeHTML(opp.name)}</span>
+              <span id="ov-otot" class="text-base font-bold text-oppcrimson tabular-nums">0</span>
+            </div>
+            ${[opp.speaker1, opp.speaker2, opp.speaker3].map((sp, i) => `
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="text-slate-800">${i + 1}. ${escapeHTML(sp)}</span>
+                <input id="ov-os${i + 1}" type="number" step="1" min="70" max="80" value="${b ? b['oppS' + (i + 1)] : ''}" oninput="updateOverrideLiveTotals()"
+                  placeholder="70–80" class="w-20 rounded border border-slate-300 px-2 py-1 text-center font-semibold tabular-nums" />
+              </div>
+            `).join('')}
+            <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+              <select id="ov-ors" class="flex-1 rounded border border-slate-300 bg-white px-2 py-1.5 text-xs">
+                <option value="${escapeHTML(opp.speaker1)}" ${b && b.oppReplySpeaker === opp.speaker1 ? 'selected' : ''}>${escapeHTML(opp.speaker1)} (1st)</option>
+                <option value="${escapeHTML(opp.speaker2)}" ${b && b.oppReplySpeaker === opp.speaker2 ? 'selected' : ''}>${escapeHTML(opp.speaker2)} (2nd)</option>
+              </select>
+              <input id="ov-or" type="number" step="1" min="35" max="40" value="${b ? b.oppReply : ''}" oninput="updateOverrideLiveTotals()"
+                placeholder="35–40" class="w-20 rounded border border-slate-300 px-2 py-1.5 text-center text-xs font-semibold tabular-nums" />
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex items-center gap-5 font-semibold">
+            <label class="flex items-center gap-1.5 cursor-pointer text-govteal">
+              <input type="radio" name="ov-win" value="gov" ${b && b.winner === 'gov' ? 'checked' : ''} /> Gov Wins (${escapeHTML(gov.name)})
+            </label>
+            <label class="flex items-center gap-1.5 cursor-pointer text-oppcrimson">
+              <input type="radio" name="ov-win" value="opp" ${b && b.winner === 'opp' ? 'checked' : ''} /> Opp Wins (${escapeHTML(opp.name)})
+            </label>
+          </div>
+          <span id="ov-margin" class="font-semibold text-slate-500 tabular-nums">Margin: 0</span>
+        </div>
+
+        ${panels.length ? `
+          <div class="pt-3 border-t border-slate-200 space-y-2 text-xs">
+            <p class="font-bold uppercase tracking-wider text-navy">Panelist / IA Ratings (1–10)</p>
+            ${panels.map(p => `
+              <div class="flex items-center justify-between">
+                <span>${escapeHTML(p.name)}</span>
+                <input id="ov-ia-${p.id}" type="number" step="1" min="1" max="10" value="${existingIa[String(p.id)] ?? ''}" placeholder="1–10"
+                  class="w-20 rounded border border-slate-300 px-2 py-1 text-center font-semibold tabular-nums" />
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+
+        <div class="pt-3 border-t border-slate-200 space-y-1">
+          <label for="ov-reason" class="block text-xs font-semibold text-navy">Audit Reason / Note ${b ? '*' : '(Optional)'}</label>
+          <input id="ov-reason" type="text" placeholder="e.g. Corrected Chair typo on Speaker 2 score after verification"
+            class="w-full rounded-md border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:border-navy" />
+        </div>
+      `;
+
+      updateOverrideLiveTotals();
+      document.getElementById('overrideModal').classList.remove('hidden');
+    }
+
+    function toggleOverrideWalkover() {
+      const checked = document.getElementById('ov-wo').checked;
+      const wrap = document.getElementById('ov-scores-wrap');
+      wrap.classList.toggle('opacity-40', checked);
+      wrap.classList.toggle('pointer-events-none', checked);
+    }
+
+    function updateOverrideLiveTotals() {
+      const n = id => { const v = parseStrictInt(document.getElementById(id)?.value); return v === null ? 0 : v; };
+      const g = n('ov-gs1') + n('ov-gs2') + n('ov-gs3') + n('ov-gr');
+      const o = n('ov-os1') + n('ov-os2') + n('ov-os3') + n('ov-or');
+      document.getElementById('ov-gtot').textContent = g;
+      document.getElementById('ov-otot').textContent = o;
+      const d = Math.abs(g - o);
+      document.getElementById('ov-margin').textContent = g > o ? `Margin: Gov +${d}` : o > g ? `Margin: Opp +${d}` : 'Margin: 0';
+    }
+
+    function closeOverrideModal() {
+      document.getElementById('overrideModal').classList.add('hidden');
+      activeOverrideRoomId = null;
+    }
+
+    function saveAdminOverride() {
+      const rm = getRoom(activeOverrideRoomId);
+      if (!rm) return;
+      const existing = getBallotByRoom(rm.id);
+      const errBox = document.getElementById('ov-err');
+      errBox.classList.add('hidden');
+
+      const iaScores = {};
+      (rm.panelistIds || []).forEach(pid => {
+        iaScores[String(pid)] = document.getElementById(`ov-ia-${pid}`)?.value;
+      });
+
+      const payload = {
+        winner: document.querySelector('input[name="ov-win"]:checked')?.value || '',
+        isWalkover: document.getElementById('ov-wo').checked,
+        govS1: document.getElementById('ov-gs1').value,
+        govS2: document.getElementById('ov-gs2').value,
+        govS3: document.getElementById('ov-gs3').value,
+        govReplySpeaker: document.getElementById('ov-grs').value,
+        govReply: document.getElementById('ov-gr').value,
+        oppS1: document.getElementById('ov-os1').value,
+        oppS2: document.getElementById('ov-os2').value,
+        oppS3: document.getElementById('ov-os3').value,
+        oppReplySpeaker: document.getElementById('ov-ors').value,
+        oppReply: document.getElementById('ov-or').value,
+        iaScores
+      };
+
+      const check = validateBallotPayload(rm, payload);
+      const reason = document.getElementById('ov-reason').value.trim();
+      const errs = check.valid ? [] : [...check.errors];
+      if (existing && !reason) errs.push('Provide an Audit Reason / Note for this override.');
+
+      if (errs.length) {
+        errBox.innerHTML = `<p class="font-bold">Validation errors:</p><ul class="list-disc list-inside">${errs.map(e => `<li>${escapeHTML(e)}</li>`).join('')}</ul>`;
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const rnd = getRound(rm.roundId);
+      const p = check.parsed;
+      const now = new Date().toISOString();
+      const newG = p.scores.govS1 + p.scores.govS2 + p.scores.govS3 + p.scores.govReply;
+      const newO = p.scores.oppS1 + p.scores.oppS2 + p.scores.oppS3 + p.scores.oppReply;
+
+      createSnapshot(`Before Admin Override — Round ${rnd.roundNum} ${rm.roomName}`);
+
+      let ballotId;
+      if (existing) {
+        const oldG = existing.govS1 + existing.govS2 + existing.govS3 + existing.govReply;
+        const oldO = existing.oppS1 + existing.oppS2 + existing.oppS3 + existing.oppReply;
+        const beforeStr = `${existing.winner.toUpperCase()} ${oldG}-${oldO}${existing.isWalkover ? ' WO' : ''}`;
+        const afterStr = `${p.winner.toUpperCase()} ${newG}-${newO}${p.isWalkover ? ' WO' : ''}`;
+        Object.assign(existing, {
+          winner: p.winner, isWalkover: p.isWalkover, ...p.scores,
+          updatedAt: now, isEdited: true, editReason: reason
+        });
+        ballotId = existing.id;
+        state.iaScores = state.iaScores.filter(s => s.ballotId !== ballotId);
+        addAuditLog('override', `Admin Override — Round ${rnd.roundNum} ${rm.roomName}`, `Changed [${beforeStr}] → [${afterStr}]. Reason: "${reason}".`);
+      } else {
+        ballotId = nextId(state.ballots);
+        state.ballots.push({
+          id: ballotId, roomId: rm.id, winner: p.winner, isWalkover: p.isWalkover, ...p.scores,
+          submittedBy: 'Admin Direct Entry', submittedAt: now, updatedAt: now, isEdited: false, editReason: reason
+        });
+        addAuditLog('ballot', `Admin Direct Entry — Round ${rnd.roundNum} ${rm.roomName}`, `Recorded ${p.winner.toUpperCase()} ${newG}-${newO}${p.isWalkover ? ' WO' : ''}.`);
+      }
+
+      p.iaScores.forEach(item => {
+        state.iaScores.push({
+          id: nextId(state.iaScores), ballotId, judgeId: item.judgeId, score: item.score,
+          note: `Round ${rnd.roundNum} ${rm.roomName} (Admin Override)`, createdAt: now
+        });
+      });
+
+      saveState();
+      closeOverrideModal();
+      renderApp();
+      showToast('Ballot saved, snapshot recorded & all standings recalculated.', 'success');
+    }
+
+    /* ---------------- ADMIN: INLINE PER-ROOM LINK OVERRIDE ---------------- */
+
+    function openRoomLinkModal(roomId) {
+      const rm = getRoom(roomId);
+      if (!rm) return;
+      activeEditRoomLinkId = roomId;
+      const rnd = getRound(rm.roundId);
+      document.getElementById('roomLinkModalTitle').textContent = `Round ${rnd.roundNum} · ${rm.roomName}`;
+      document.getElementById('inlineRoomNameInput').value = rm.roomName || '';
+      document.getElementById('inlineRoomUrlInput').value = rm.roomLink || '';
+      document.getElementById('roomLinkModal').classList.remove('hidden');
+    }
+
+    function closeRoomLinkModal() {
+      document.getElementById('roomLinkModal').classList.add('hidden');
+      activeEditRoomLinkId = null;
+    }
+
+    function saveInlineRoomLink(event) {
+      event.preventDefault();
+      const rm = getRoom(activeEditRoomLinkId);
+      if (!rm) return;
+      const newName = document.getElementById('inlineRoomNameInput').value.trim();
+      const newUrl = document.getElementById('inlineRoomUrlInput').value.trim();
+      if (!newName) return;
+      rm.roomName = newName;
+      rm.roomLink = newUrl;
+      const rnd = getRound(rm.roundId);
+      addAuditLog('settings', `Room Link Updated (Round ${rnd.roundNum})`, `${rm.roomName} → ${newUrl || 'No direct link'}.`);
+      saveState();
+      closeRoomLinkModal();
+      renderApp();
+      showToast('Room link updated for this round.', 'success');
+    }
+
+    /* ---------------- ADMIN: DYNAMIC ROOM LINKS MANAGER ---------------- */
+
+    function renderAdminRoomLinksView(main) {
+      main.innerHTML = `
+        <div class="space-y-7 animate-fade">
+          <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-slatepdf">Dynamic Venue Manager</p>
+              <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-navy mt-1">Room Links</h1>
+              <p class="text-xs text-slate-500 mt-1">Save Discord or Zoom room links once. Add extra rooms anytime—new draws auto-assign them in order.</p>
+            </div>
+            <span class="text-xs font-semibold text-slate-600 tabular-nums">${state.savedRooms.length} Saved Rooms</span>
+          </div>
+
+          <form onsubmit="handleAddSavedRoom(event)" class="grid grid-cols-1 md:grid-cols-12 gap-3 pb-6 border-b border-slate-200 items-end">
+            <div class="md:col-span-3">
+              <label for="newSavedRoomName" class="block text-xs font-semibold text-slate-700 mb-1">Room Name *</label>
+              <input id="newSavedRoomName" type="text" required placeholder="e.g. Room ${state.savedRooms.length + 1}"
+                class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy" />
+            </div>
+            <div class="md:col-span-6">
+              <label for="newSavedRoomUrl" class="block text-xs font-semibold text-slate-700 mb-1">Direct Discord / Zoom Room URL</label>
+              <input id="newSavedRoomUrl" type="url" placeholder="https://discord.gg/pdf-room-${state.savedRooms.length + 1}"
+                class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy" />
+            </div>
+            <div class="md:col-span-3">
+              <button type="submit" class="w-full py-2 px-4 rounded-md bg-navy hover:bg-navy-light text-white text-sm font-semibold transition">
+                + Add Room
+              </button>
+            </div>
+          </form>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[660px]">
+              <thead>
+                <tr class="border-b border-slate-300 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <th class="py-3 pr-4 w-12">#</th>
+                  <th class="py-3 px-4 w-48">Room Name</th>
+                  <th class="py-3 px-4">Discord / Meeting Link</th>
+                  <th class="py-3 pl-4 text-right w-48">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-sm">
+                ${state.savedRooms.map((sr, idx) => `
+                  <tr class="hover:bg-dove transition">
+                    <td class="py-3 pr-4 text-xs font-semibold text-slate-400 tabular-nums">${idx + 1}</td>
+                    <td class="py-3 px-4">
+                      <input id="sr-name-${sr.id}" type="text" value="${escapeHTML(sr.name)}"
+                        class="w-full rounded border border-slate-200 hover:border-slate-300 focus:border-navy px-2.5 py-1.5 text-xs font-semibold text-navy bg-white focus:outline-none" />
+                    </td>
+                    <td class="py-3 px-4">
+                      <input id="sr-url-${sr.id}" type="url" value="${escapeHTML(sr.url || '')}" placeholder="No link configured"
+                        class="w-full rounded border border-slate-200 hover:border-slate-300 focus:border-navy px-2.5 py-1.5 text-xs text-slate-700 bg-white focus:outline-none" />
+                    </td>
+                    <td class="py-3 pl-4 text-right whitespace-nowrap space-x-2">
+                      <button onclick="saveEditedSavedRoom(${sr.id})" class="px-2.5 py-1 rounded border border-slate-300 hover:border-navy text-xs font-semibold text-navy transition">Save</button>
+                      ${sr.url ? `<a href="${escapeHTML(sr.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-govteal hover:underline">Test &#8599;</a>` : ''}
+                      <button onclick="deleteSavedRoom(${sr.id})" class="text-xs font-medium text-oppcrimson hover:underline">Delete</button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleAddSavedRoom(event) {
+      event.preventDefault();
+      const name = document.getElementById('newSavedRoomName').value.trim();
+      const url = document.getElementById('newSavedRoomUrl').value.trim();
+      if (!name) return;
+      state.savedRooms.push({ id: nextId(state.savedRooms), name, url });
+      addAuditLog('settings', `Saved Room Added: ${name}`, `URL: ${url || 'None'}.`);
+      saveState();
+      renderApp();
+      showToast(`Added "${name}" to Room Links.`, 'success');
+    }
+
+    function saveEditedSavedRoom(id) {
+      const sr = state.savedRooms.find(r => r.id === id);
+      if (!sr) return;
+      const name = document.getElementById(`sr-name-${id}`).value.trim();
+      const url = document.getElementById(`sr-url-${id}`).value.trim();
+      if (!name) { showToast('Room name cannot be blank.', 'error'); return; }
+      sr.name = name;
+      sr.url = url;
+      saveState();
+      renderApp();
+      showToast(`Updated "${name}".`, 'success');
+    }
+
+    function deleteSavedRoom(id) {
+      const sr = state.savedRooms.find(r => r.id === id);
+      if (!sr) return;
+      openConfirmModal({
+        title: `Delete "${sr.name}"?`,
+        message: 'Removing this saved room will not affect past rounds, only future draws.',
+        confirmText: 'Delete Room',
+        danger: true,
+        onConfirm: () => {
+          state.savedRooms = state.savedRooms.filter(r => r.id !== id);
+          saveState();
+          renderApp();
+          showToast(`Deleted "${sr.name}".`, 'info');
+        }
+      });
+    }
+
+    /* ---------------- ADMIN: SILENT ROUND CONTROL ---------------- */
+
+    function renderAdminSilentControlView(main) {
+      const silentCount = state.rounds.filter(r => r.isSilent).length;
+      const sortedRounds = [...state.rounds].sort((a, b) => a.roundNum - b.roundNum);
+
+      main.innerHTML = `
+        <div class="space-y-6 animate-fade">
+          <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-slatepdf">Public Visibility Governance</p>
+              <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-navy mt-1">Silent Round Control</h1>
+              <p class="text-xs text-slate-500 mt-1">Control which rounds withhold results on the Public Portal. Internal calculations and Open Break never pause.</p>
+            </div>
+            <button onclick="confirmPublishAllSilent()" ${silentCount === 0 ? 'disabled' : ''}
+              class="px-4 py-2 rounded-md bg-navy hover:bg-navy-light disabled:bg-slate-200 disabled:text-slate-400 text-white text-xs font-semibold transition shrink-0">
+              Publish All Silent Rounds (${silentCount})
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[660px]">
+              <thead>
+                <tr class="border-b border-slate-300 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <th class="py-3 pr-4 w-24">Round</th>
+                  <th class="py-3 px-4">Motion &amp; Category</th>
+                  <th class="py-3 px-4 w-28 text-center">Ballots</th>
+                  <th class="py-3 px-4 w-36">Visibility</th>
+                  <th class="py-3 pl-4 text-right w-40">Toggle</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-sm">
+                ${sortedRounds.map(r => {
+                  const totalRooms = state.rooms.filter(rm => rm.roundId === r.id).length;
+                  const doneRooms = state.rooms.filter(rm => rm.roundId === r.id && getBallotByRoom(rm.id)).length;
+                  return `
+                    <tr class="hover:bg-dove transition">
+                      <td class="py-4 pr-4 font-bold text-navy">Round ${r.roundNum}</td>
+                      <td class="py-4 px-4">
+                        <p class="text-xs sm:text-sm text-slate-800">${escapeHTML(r.motion)}</p>
+                        ${r.category ? `<span class="text-[11px] text-slate-400">Category: ${escapeHTML(r.category)}</span>` : ''}
+                      </td>
+                      <td class="py-4 px-4 text-center text-xs font-semibold tabular-nums text-slate-600">${doneRooms} / ${totalRooms}</td>
+                      <td class="py-4 px-4">
+                        ${r.isSilent
+                          ? '<span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-ice-soft text-slatepdf border border-ice">Silent</span>'
+                          : '<span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">Open</span>'
+                        }
+                      </td>
+                      <td class="py-4 pl-4 text-right">
+                        <button onclick="toggleRoundSilent(${r.id})"
+                          class="px-3 py-1.5 rounded-md text-xs font-semibold border transition ${r.isSilent ? 'border-navy text-navy hover:bg-navy hover:text-white' : 'border-slate-300 text-slate-700 hover:border-navy hover:text-navy'}">
+                          ${r.isSilent ? 'Make Open' : 'Make Silent'}
+                        </button>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleRoundSilent(roundId) {
+      const rnd = getRound(roundId);
+      if (!rnd) return;
+      rnd.isSilent = !rnd.isSilent;
+      addAuditLog('settings', `Round ${rnd.roundNum} Visibility Toggled`, `Set to ${rnd.isSilent ? 'SILENT' : 'OPEN'}.`);
+      saveState();
+      renderApp();
+      showToast(`Round ${rnd.roundNum} is now ${rnd.isSilent ? 'SILENT' : 'OPEN'}.`, 'info');
+    }
+
+    function confirmPublishAllSilent() {
+      const silent = state.rounds.filter(r => r.isSilent);
+      if (!silent.length) return;
+      openConfirmModal({
+        title: 'Publish All Silent Rounds?',
+        message: `This will publicly reveal all scores, winners, rankings, and motion statistics for ${silent.map(r => 'Round ' + r.roundNum).join(', ')}. An automatic Time Machine snapshot will be saved first.`,
+        confirmText: 'Publish All Silent Rounds',
+        danger: false,
+        onConfirm: () => {
+          createSnapshot('Before Publishing All Silent Rounds');
+          silent.forEach(r => { r.isSilent = false; });
+          addAuditLog('settings', 'Master Publish: Silent Rounds Unlocked', `Published ${silent.length} silent round(s) simultaneously.`);
+          saveState();
+          renderApp();
+          showToast('All silent rounds published to Public Portal!', 'success');
+        }
+      });
+    }
+
+    /* ---------------- ADMIN: GENERATE POWER-PAIRED DRAW ---------------- */
+
+    function renderAdminGenerateDrawView(main) {
+      const nextNum = state.rounds.length ? Math.max(...state.rounds.map(r => r.roundNum)) + 1 : 1;
+      main.innerHTML = `
+        <div class="max-w-2xl space-y-6 animate-fade">
+          <div class="border-b border-slate-200 pb-4">
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-slatepdf">True Internal Standings Power-Pairing</p>
+            <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-navy mt-1">Generate Round ${nextNum} Draw</h1>
+            <p class="text-xs text-slate-500 mt-1">Pairs teams using true internal standings (including silent rounds), avoids rematches &amp; judge institutional clashes, balances Gov/Opp sides, and auto-assigns saved Room Links.</p>
+          </div>
+
+          <form onsubmit="handleGenerateDraw(event)" class="space-y-4">
+            <div>
+              <label for="genMotionInput" class="block text-xs font-semibold text-navy mb-1">Round ${nextNum} Motion *</label>
+              <textarea id="genMotionInput" rows="3" required placeholder="This House Believes That..."
+                class="w-full rounded-md border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy"></textarea>
+            </div>
+
+            <div>
+              <label for="genCategoryInput" class="block text-xs font-semibold text-navy mb-1">Motion Category (Optional)</label>
+              <input id="genCategoryInput" type="text" placeholder="e.g. Science, Politics, Economics, IR"
+                class="w-full rounded-md border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy" />
+            </div>
+
+            <label class="flex items-center gap-2.5 pt-1 text-xs font-medium text-slate-700 cursor-pointer">
+              <input id="genSilentCheck" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-navy" />
+              Start Round ${nextNum} as a <strong>Silent Round</strong> (results hidden publicly until published)
+            </label>
+
+            <div class="pt-3 border-t border-slate-200 flex items-center justify-between gap-4">
+              <span class="text-xs text-slate-500">${state.teams.length} Teams &middot; ${state.judges.length} Judges &middot; ${state.savedRooms.length} Saved Room Links</span>
+              <button type="submit" class="px-5 py-2.5 rounded-md bg-navy hover:bg-navy-light text-white text-xs sm:text-sm font-semibold transition">
+                Generate Round ${nextNum} Draw
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function handleGenerateDraw(event) {
+      event.preventDefault();
+      const motion = document.getElementById('genMotionInput').value.trim();
+      const category = document.getElementById('genCategoryInput').value.trim();
+      const isSilent = document.getElementById('genSilentCheck').checked;
+      if (!motion) return;
+
+      if (state.teams.length < 2 || state.teams.length % 2 !== 0) {
+        showToast(`An even number of teams is required (currently ${state.teams.length} teams).`, 'error');
+        return;
+      }
+      const roomsNeeded = state.teams.length / 2;
+      if (state.judges.length < roomsNeeded) {
+        showToast(`Need at least ${roomsNeeded} judges to chair ${roomsNeeded} rooms.`, 'error');
+        return;
+      }
+
+      const trueTabs = computeAllTabs(true);
+      const orderedIds = trueTabs.teamTab.map(t => t.teamId);
+
+      const pastPairs = new Set();
+      const govCounts = {};
+      state.teams.forEach(t => { govCounts[t.id] = 0; });
+      state.rooms.forEach(rm => {
+        pastPairs.add([rm.govTeamId, rm.oppTeamId].sort((a, b) => a - b).join('-'));
+        govCounts[rm.govTeamId] = (govCounts[rm.govTeamId] || 0) + 1;
+      });
+
+      const pool = [...orderedIds];
+      const pairings = [];
+      while (pool.length >= 2) {
+        const t1 = pool.shift();
+        let idx = pool.findIndex(cand => !pastPairs.has([t1, cand].sort((a, b) => a - b).join('-')));
+        if (idx === -1) idx = 0;
+        const t2 = pool.splice(idx, 1)[0];
+        if ((govCounts[t1] || 0) <= (govCounts[t2] || 0)) pairings.push({ govId: t1, oppId: t2 });
+        else pairings.push({ govId: t2, oppId: t1 });
+      }
+
+      const nextNum = state.rounds.length ? Math.max(...state.rounds.map(r => r.roundNum)) + 1 : 1;
+      createSnapshot(`Before Generating Round ${nextNum} Draw`);
+
+      const newRoundId = nextId(state.rounds);
+      state.rounds.push({ id: newRoundId, roundNum: nextNum, category, motion, isSilent });
+
+      const avail = [...state.judges];
+      const assignments = pairings.map((pair, i) => {
+        const gInst = (getTeam(pair.govId)?.institution || '').toLowerCase();
+        const oInst = (getTeam(pair.oppId)?.institution || '').toLowerCase();
+        const cleanIdx = avail.findIndex(j => {
+          const ji = (j.institution || '').toLowerCase();
+          return ji !== gInst && ji !== oInst;
+        });
+        const chair = avail.splice(cleanIdx >= 0 ? cleanIdx : 0, 1)[0];
+        return { i, pair, chair, gInst, oInst };
+      });
+
+      assignments.forEach(a => {
+        const panelistIds = [];
+        if (avail.length > 0) {
+          const cleanIdx = avail.findIndex(j => {
+            const ji = (j.institution || '').toLowerCase();
+            return ji !== a.gInst && ji !== a.oInst;
+          });
+          const p = avail.splice(cleanIdx >= 0 ? cleanIdx : 0, 1)[0];
+          panelistIds.push(p.id);
+        }
+        const saved = state.savedRooms[a.i];
+        state.rooms.push({
+          id: nextId(state.rooms),
+          roundId: newRoundId,
+          roomName: saved ? saved.name : `Room ${a.i + 1}`,
+          roomLink: saved ? (saved.url || '') : '',
+          govTeamId: a.pair.govId,
+          oppTeamId: a.pair.oppId,
+          chairId: a.chair.id,
+          panelistIds
+        });
+      });
+
+      addAuditLog('draw', `Round ${nextNum} Draw Generated`, `${assignments.length} rooms power-paired (${isSilent ? 'SILENT' : 'OPEN'})${category ? ` · Category: ${category}` : ''}.`);
+      saveState();
+      currentView = 'ballots';
+      adminBallotRoundFilter = newRoundId;
+      renderApp();
+      showToast(`Round ${nextNum} draw generated with saved Room Links!`, 'success');
+    }
+
+    /* ---------------- ADMIN: TEAM REGISTRATION (SMART EXACT DUPLICATE BLOCK) ---------------- */
+
+    function renderAdminTeamsView(main) {
+      main.innerHTML = `
+        <div class="space-y-8 animate-fade">
+          <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-slatepdf">Smart Exact Duplicate Prevention</p>
+              <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-navy mt-1">Teams Registration</h1>
+              <p class="text-xs text-slate-500 mt-1">Team names must be unique across the event (ignores case, spaces, hyphens &amp; punctuation). Multiple teams per institution allowed.</p>
+            </div>
+            <span class="text-xs font-semibold text-slate-600 tabular-nums">${state.teams.length} Registered Teams</span>
+          </div>
+
+          <form onsubmit="handleRegisterTeam(event)" class="pb-7 border-b border-slate-200 space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label for="regTeamName" class="block text-xs font-semibold text-navy mb-1">Team Name *</label>
+                <input id="regTeamName" type="text" required oninput="liveCheckDuplicateTeam()"
+                  placeholder="Try typing 'pdf alpha q' to test live duplicate block"
+                  class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy" />
+                <p id="regDupWarn" class="hidden mt-1.5 text-xs font-semibold text-oppcrimson"></p>
+              </div>
+              <div>
+                <label for="regTeamInst" class="block text-xs font-semibold text-navy mb-1">Institution *</label>
+                <input id="regTeamInst" type="text" required placeholder="e.g. Dhaka University"
+                  class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label for="regSpk1" class="block text-xs font-semibold text-navy mb-1">Speaker 1 *</label>
+                <input id="regSpk1" type="text" required placeholder="1st Speaker"
+                  class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy" />
+              </div>
+              <div>
+                <label for="regSpk2" class="block text-xs font-semibold text-navy mb-1">Speaker 2 *</label>
+                <input id="regSpk2" type="text" required placeholder="2nd Speaker"
+                  class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy" />
+              </div>
+              <div>
+                <label for="regSpk3" class="block text-xs font-semibold text-navy mb-1">Speaker 3 *</label>
+                <input id="regSpk3" type="text" required placeholder="3rd Speaker"
+                  class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy" />
+              </div>
+            </div>
+            <div>
+              <button id="regTeamSubmitBtn" type="submit"
+                class="px-5 py-2 rounded-md bg-navy hover:bg-navy-light disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold transition">
+                Register Team
+              </button>
+            </div>
+          </form>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[640px]">
+              <thead>
+                <tr class="border-b border-slate-300 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <th class="py-3 pr-4 w-12">#</th>
+                  <th class="py-3 px-4">Team</th>
+                  <th class="py-3 px-4">Institution</th>
+                  <th class="py-3 pl-4">Speakers (1st / 2nd / 3rd)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-sm">
+                ${state.teams.map((t, idx) => `
+                  <tr class="hover:bg-dove transition">
+                    <td class="py-3.5 pr-4 text-xs text-slate-400 tabular-nums">${idx + 1}</td>
+                    <td class="py-3.5 px-4 font-semibold text-navy">${escapeHTML(t.name)}</td>
+                    <td class="py-3.5 px-4 text-slate-600">${escapeHTML(t.institution)}</td>
+                    <td class="py-3.5 pl-4 text-xs text-slate-700">${escapeHTML(t.speaker1)}, ${escapeHTML(t.speaker2)}, ${escapeHTML(t.speaker3)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function findDuplicateTeam(rawName) {
+      const norm = normalizeTeamName(rawName);
+      if (!norm) return null;
+      return state.teams.find(t => (t.normName || normalizeTeamName(t.name)) === norm) || null;
+    }
+
+    function liveCheckDuplicateTeam() {
+      const input = document.getElementById('regTeamName');
+      const warn = document.getElementById('regDupWarn');
+      const btn = document.getElementById('regTeamSubmitBtn');
+      const dup = findDuplicateTeam(input.value);
+      if (dup) {
+        warn.textContent = `Duplicate Blocked: "${dup.name}" (${dup.institution}) is already registered.`;
+        warn.classList.remove('hidden');
+        input.classList.add('border-oppcrimson');
+        btn.disabled = true;
+      } else {
+        warn.classList.add('hidden');
+        input.classList.remove('border-oppcrimson');
+        btn.disabled = false;
+      }
+    }
+
+    function handleRegisterTeam(event) {
+      event.preventDefault();
+      const name = document.getElementById('regTeamName').value.trim();
+      const institution = document.getElementById('regTeamInst').value.trim();
+      const speaker1 = document.getElementById('regSpk1').value.trim();
+      const speaker2 = document.getElementById('regSpk2').value.trim();
+      const speaker3 = document.getElementById('regSpk3').value.trim();
+
+      const dup = findDuplicateTeam(name);
+      if (dup) {
+        liveCheckDuplicateTeam();
+        showToast(`Duplicate blocked: "${dup.name}" already exists.`, 'error');
+        return;
+      }
+
+      state.teams.push({
+        id: nextId(state.teams), name, normName: normalizeTeamName(name),
+        institution, speaker1, speaker2, speaker3
+      });
+      addAuditLog('team', `Team Registered: ${name}`, `${institution} · ${speaker1}, ${speaker2}, ${speaker3}.`);
+      saveState();
+      renderApp();
+      showToast(`Registered team "${name}".`, 'success');
+    }
+
+    /* ---------------- ADMIN: JUDGES & PIN MANAGER ---------------- */
+
+    function renderAdminJudgesView(main) {
+      main.innerHTML = `
+        <div class="space-y-8 animate-fade">
+          <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-slatepdf">Single Portal + Personal 6-Digit PIN Access</p>
+              <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-navy mt-1">Judges &amp; PINs</h1>
+            </div>
+            <span class="text-xs font-semibold text-slate-600 tabular-nums">${state.judges.length} Adjudicators</span>
+          </div>
+
+          <form onsubmit="handleAddJudge(event)" class="grid grid-cols-1 md:grid-cols-12 gap-3 pb-6 border-b border-slate-200 items-end">
+            <div class="md:col-span-4">
+              <label for="addJgName" class="block text-xs font-semibold text-navy mb-1">Adjudicator Name *</label>
+              <input id="addJgName" type="text" required placeholder="e.g. Nabil Rahman (IA)"
+                class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-navy" />
+            </div>
+            <div class="md:col-span-4">
+              <label for="addJgInst" class="block text-xs font-semibold text-navy mb-1">Institution *</label>
+              <input id="addJgInst" type="text" required placeholder="Independent or University"
+                class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-navy" />
+            </div>
+            <div class="md:col-span-2 pb-2">
+              <label class="flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
+                <input id="addJgIsIA" type="checkbox" checked class="w-4 h-4 rounded text-navy" />
+                Independent (IA)
+              </label>
+            </div>
+            <div class="md:col-span-2">
+              <button type="submit" class="w-full py-2 px-3 rounded-md bg-navy hover:bg-navy-light text-white text-xs sm:text-sm font-semibold transition">
+                + Add Judge
+              </button>
+            </div>
+          </form>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[740px]">
+              <thead>
+                <tr class="border-b border-slate-300 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <th class="py-3 pr-4">Judge</th>
+                  <th class="py-3 px-4">Institution</th>
+                  <th class="py-3 px-4">Type</th>
+                  <th class="py-3 px-4">6-Digit PIN</th>
+                  <th class="py-3 pl-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-sm">
+                ${state.judges.map(j => `
+                  <tr class="hover:bg-dove transition">
+                    <td class="py-3.5 pr-4 font-semibold text-navy">${escapeHTML(j.name)}</td>
+                    <td class="py-3.5 px-4 text-slate-600 text-xs">${escapeHTML(j.institution)}</td>
+                    <td class="py-3.5 px-4">
+                      ${j.isIA
+                        ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-ice-soft text-slatepdf border border-ice">IA</span>'
+                        : '<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Institutional</span>'
+                      }
+                    </td>
+                    <td class="py-3.5 px-4 font-mono font-bold text-navy tracking-wider">${escapeHTML(j.pin)}</td>
+                    <td class="py-3.5 pl-4 text-right whitespace-nowrap space-x-2">
+                      <button onclick="copyJudgeInvite(${j.id})" class="px-2.5 py-1 rounded border border-slate-300 hover:border-navy text-xs font-semibold text-navy transition">Copy Invite</button>
+                      <button onclick="confirmRegeneratePin(${j.id})" class="px-2.5 py-1 rounded border border-slate-300 hover:border-navy text-xs font-medium text-slate-700 transition">Regenerate PIN</button>
+                      <button onclick="openDirectIaModal(${j.id})" class="px-2.5 py-1 rounded bg-ice-soft hover:bg-ice text-navy border border-ice text-xs font-semibold transition">+ IA Score</button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleAddJudge(event) {
+      event.preventDefault();
+      const name = document.getElementById('addJgName').value.trim();
+      const institution = document.getElementById('addJgInst').value.trim();
+      const isIA = document.getElementById('addJgIsIA').checked;
+      if (!name || !institution) return;
+      const pin = generateUniquePin(state.judges);
+      state.judges.push({ id: nextId(state.judges), name, institution, isIA, pin });
+      addAuditLog('judge', `Judge Added: ${name}`, `${institution} (${isIA ? 'IA' : 'Institutional'}) · 6-digit PIN generated.`);
+      saveState();
+      renderApp();
+      showToast(`Added ${name} with PIN ${pin}.`, 'success');
+    }
+
+    function copyJudgeInvite(judgeId) {
+      const j = getJudge(judgeId);
+      if (!j) return;
+      const portalUrl = window.location.href.split('#')[0];
+      const evSub = state.settings.eventSubtitle ? ` (${state.settings.eventSubtitle})` : '';
+      const msg = `Hello ${j.name}, welcome to Public Debate Forum${evSub}. Access the Judge E-Ballot Portal at ${portalUrl} and enter your personal 6-digit PIN: ${j.pin}. Double PIN confirmation is required to submit. Please keep this PIN confidential.`;
+      copyToClipboard(msg, `Copied Judge invite for ${j.name}.`);
+    }
+
+    function confirmRegeneratePin(judgeId) {
+      const j = getJudge(judgeId);
+      if (!j) return;
+      openConfirmModal({
+        title: `Regenerate PIN for ${j.name}?`,
+        message: `Current PIN (${j.pin}) will be immediately invalidated and replaced with a new 6-digit PIN.`,
+        confirmText: 'Regenerate PIN',
+        danger: true,
+        onConfirm: () => {
+          j.pin = generateUniquePin(state.judges);
+          addAuditLog('judge', `PIN Regenerated: ${j.name}`, 'Previous PIN revoked and replaced.');
+          saveState();
+          renderApp();
+          showToast(`New PIN for ${j.name}: ${j.pin}`, 'success');
+        }
+      });
+    }
+
+    function openDirectIaModal(judgeId) {
+      const j = getJudge(judgeId);
+      if (!j) return;
+      activeDirectIaJudgeId = judgeId;
+      document.getElementById('directIaTitle').textContent = `Direct IA Score — ${j.name}`;
+      document.getElementById('directIaScoreInput').value = '';
+      document.getElementById('directIaNoteInput').value = '';
+      document.getElementById('directIaError').classList.add('hidden');
+      document.getElementById('directIaModal').classList.remove('hidden');
+    }
+
+    function closeDirectIaModal() {
+      document.getElementById('directIaModal').classList.add('hidden');
+      activeDirectIaJudgeId = null;
+    }
+
+    function submitDirectIaScore(event) {
+      event.preventDefault();
+      const j = getJudge(activeDirectIaJudgeId);
+      if (!j) return;
+      const val = parseStrictInt(document.getElementById('directIaScoreInput').value);
+      const note = document.getElementById('directIaNoteInput').value.trim() || 'Core / Admin Direct IA Score';
+      const err = document.getElementById('directIaError');
+      if (val === null || val < 1 || val > 10) {
+        err.textContent = 'Score must be a whole integer between 1 and 10.';
+        err.classList.remove('hidden');
+        return;
+      }
+      state.iaScores.push({
+        id: nextId(state.iaScores), ballotId: null, judgeId: j.id,
+        score: val, note, createdAt: new Date().toISOString()
+      });
+      addAuditLog('judge', `Direct IA Score: ${j.name}`, `Recorded ${val}/10 (${note}).`);
+      saveState();
+      closeDirectIaModal();
+      renderApp();
+      showToast(`Recorded ${val}/10 IA score for ${j.name}.`, 'success');
+    }
+
+    /* ---------------- ADMIN: SYSTEM (SETTINGS, START NEW EVENT, SNAPSHOTS, AUDIT) ---------------- */
+
+    function renderAdminSettingsView(main) {
+      main.innerHTML = `
+        <div class="max-w-2xl space-y-10 animate-fade">
+          <div class="border-b border-slate-200 pb-4">
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-slatepdf">Multi-Event System Configuration</p>
+            <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-navy mt-1">Settings &amp; New Event</h1>
+          </div>
+
+          <!-- Core Settings Form -->
+          <form onsubmit="handleSaveSettings(event)" class="space-y-4 pb-8 border-b border-slate-200">
+            <div>
+              <label for="setEventSubtitle" class="block text-xs font-semibold text-navy mb-1">Event Subtitle (Optional)</label>
+              <input id="setEventSubtitle" type="text" value="${escapeHTML(state.settings.eventSubtitle || '')}"
+                placeholder="Leave blank to display only Public Debate Forum"
+                class="w-full rounded-md border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:border-navy" />
+              <p class="text-[11px] text-slate-500 mt-1">Shown subtly above the forum title only when filled in.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="setBreakCount" class="block text-xs font-semibold text-navy mb-1">Open Break Team Count *</label>
+                <input id="setBreakCount" type="number" step="1" min="2" max="64" required value="${state.settings.breakCount}"
+                  class="w-full rounded-md border border-slate-300 px-3.5 py-2 text-sm font-semibold tabular-nums focus:outline-none focus:border-navy" />
+              </div>
+              <div>
+                <label for="setAdminPassword" class="block text-xs font-semibold text-navy mb-1">Admin Password *</label>
+                <input id="setAdminPassword" type="text" required value="${escapeHTML(state.settings.adminPassword)}"
+                  class="w-full rounded-md border border-slate-300 px-3.5 py-2 text-sm font-mono focus:outline-none focus:border-navy" />
+              </div>
+            </div>
+            <div class="pt-1">
+              <button type="submit" class="px-5 py-2 rounded-md bg-navy hover:bg-navy-light text-white text-xs sm:text-sm font-semibold transition">Save Settings</button>
+            </div>
+          </form>
+
+          <!-- Start New Event (Clear Data) -->
+          <section class="space-y-4 pb-8 border-b border-slate-200">
+            <div>
+              <h2 class="font-editorial text-xl font-bold text-navy">Start New Event (Clear Data)</h2>
+              <p class="text-xs text-slate-500 mt-1">Clears all teams, judges, rounds, rooms, ballots, and IA scores for a fresh tournament. An automatic Time Machine snapshot is saved first.</p>
+            </div>
+            <label class="flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
+              <input id="keepSavedRoomsCheck" type="checkbox" checked class="w-4 h-4 rounded border-slate-300 text-navy" />
+              Keep my saved Discord / Zoom Room Links (${state.savedRooms.length} rooms)
+            </label>
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" onclick="confirmStartNewEvent()" class="px-4 py-2 rounded-md bg-oppcrimson hover:bg-rose-800 text-white text-xs font-semibold transition">
+                Start New Event (Clear Data)
+              </button>
+              <button type="button" onclick="confirmResetDemoData()" class="px-4 py-2 rounded-md border border-slate-300 hover:border-navy text-xs font-semibold text-navy transition">
+                Reset Demo Data
+              </button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function handleSaveSettings(event) {
+      event.preventDefault();
+      const subtitle = document.getElementById('setEventSubtitle').value.trim();
+      const b = parseStrictInt(document.getElementById('setBreakCount').value);
+      const pwd = document.getElementById('setAdminPassword').value.trim();
+      if (b === null || b < 2 || !pwd) {
+        showToast('Provide a valid Open Break count (min 2) and non-empty Admin Password.', 'error');
+        return;
+      }
+      state.settings.eventSubtitle = subtitle;
+      state.settings.breakCount = b;
+      state.settings.adminPassword = pwd;
+      addAuditLog('settings', 'Settings Updated', `Subtitle: "${subtitle || 'None'}", Open Break: Top ${b}.`);
+      saveState();
+      renderApp();
+      showToast('Settings saved!', 'success');
+    }
+
+    function confirmStartNewEvent() {
+      const keepRooms = document.getElementById('keepSavedRoomsCheck')?.checked ?? true;
+      openConfirmModal({
+        title: 'Start a Fresh Event?',
+        message: `This will clear all teams, judges, rounds, ballots, and IA scores${keepRooms ? ' while keeping your saved Room Links' : ' including saved Room Links'}. A Time Machine snapshot will be saved first so you can undo if needed.`,
+        confirmText: 'Clear & Start New Event',
+        danger: true,
+        onConfirm: () => {
+          createSnapshot('Before Starting New Event');
+          state.teams = [];
+          state.judges = [];
+          state.rounds = [];
+          state.rooms = [];
+          state.ballots = [];
+          state.iaScores = [];
+          if (!keepRooms) state.savedRooms = [];
+          state.settings.eventSubtitle = '';
+          judgeSession = null;
+          adminChairSearch = '';
+          adminBallotRoundFilter = 'all';
+          drawRoundFilter = 'all';
+          addAuditLog('settings', 'New Event Initialized', `Cleared tournament data (${keepRooms ? 'kept' : 'cleared'} saved Room Links).`);
+          saveState();
+          renderApp();
+          showToast('Fresh event initialized. Ready for team registration!', 'success');
+        }
+      });
+    }
+
+    function renderAdminSnapshotsView(main) {
+      main.innerHTML = `
+        <div class="space-y-6 animate-fade">
+          <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-slatepdf">Time Machine Recovery</p>
+              <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-navy mt-1">Snapshots &amp; Rollback</h1>
+              <p class="text-xs text-slate-500 mt-1">Snapshots are saved automatically before ballots, overrides, draws, silent publishes, and event resets.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="takeManualSnapshot()" class="px-3.5 py-2 rounded-md bg-navy hover:bg-navy-light text-white text-xs font-semibold transition">+ Take Snapshot</button>
+              <button onclick="exportJsonBackup()" class="px-3.5 py-2 rounded-md border border-slate-300 hover:border-navy text-xs font-semibold text-navy transition">Export JSON</button>
+              <label class="px-3.5 py-2 rounded-md border border-slate-300 hover:border-navy text-xs font-semibold text-navy transition cursor-pointer">
+                Import JSON
+                <input type="file" accept=".json" onchange="handleImportJsonBackup(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[640px]">
+              <thead>
+                <tr class="border-b border-slate-300 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <th class="py-3 pr-4">Snapshot Label</th>
+                  <th class="py-3 px-4">Summary</th>
+                  <th class="py-3 px-4">Timestamp</th>
+                  <th class="py-3 pl-4 text-right w-32">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-sm">
+                ${state.snapshots.map((sn, i) => `
+                  <tr class="${i === 0 ? 'bg-ice-soft/60' : ''} hover:bg-dove transition">
+                    <td class="py-3.5 pr-4 font-semibold text-navy">
+                      ${escapeHTML(sn.label)}
+                      ${i === 0 ? '<span class="ml-2 text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded bg-white text-slatepdf border border-ice">Latest</span>' : ''}
+                    </td>
+                    <td class="py-3.5 px-4 text-xs text-slate-600">${escapeHTML(sn.meta || '')}</td>
+                    <td class="py-3.5 px-4 text-xs text-slate-500 tabular-nums">${formatTime(sn.createdAt)}</td>
+                    <td class="py-3.5 pl-4 text-right">
+                      <button onclick="confirmRestoreSnapshot(${sn.id})" class="px-3 py-1 rounded border border-slate-300 hover:border-navy text-xs font-semibold text-navy transition">Restore</button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function takeManualSnapshot() {
+      createSnapshot('Manual Admin Checkpoint');
+      addAuditLog('snapshot', 'Manual Snapshot Saved', 'Admin created a manual recovery checkpoint.');
+      saveState();
+      renderApp();
+      showToast('Manual snapshot saved.', 'success');
+    }
+
+    function confirmRestoreSnapshot(snapId) {
+      const snap = state.snapshots.find(s => s.id === snapId);
+      if (!snap) return;
+      openConfirmModal({
+        title: 'Restore Time Machine Snapshot?',
+        message: `All data will revert to "${snap.label}" (${formatTime(snap.createdAt)}). A safety snapshot of your current state will be saved automatically first.`,
+        confirmText: 'Restore Snapshot',
+        danger: false,
+        onConfirm: () => {
+          try {
+            const parsed = JSON.parse(snap.dataJson);
+            createSnapshot('Safety Snapshot Before Rollback');
+            state.settings = parsed.settings;
+            state.savedRooms = parsed.savedRooms || [];
+            state.teams = parsed.teams;
+            state.judges = parsed.judges;
+            state.rounds = parsed.rounds;
+            state.rooms = parsed.rooms;
+            state.ballots = parsed.ballots;
+            state.iaScores = parsed.iaScores;
+            addAuditLog('snapshot', 'Time Machine Rollback', `Restored state to "${snap.label}".`);
+            saveState();
+            renderApp();
+            showToast('State restored & standings recalculated.', 'success');
+          } catch (e) {
+            showToast('Failed to parse snapshot.', 'error');
+          }
+        }
+      });
+    }
+
+    function renderAdminAuditView(main) {
+      main.innerHTML = `
+        <div class="space-y-6 animate-fade">
+          <div class="border-b border-slate-200 pb-4 flex items-end justify-between">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-slatepdf">Accountability Ledger</p>
+              <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-navy mt-1">Audit Log</h1>
+            </div>
+            <span class="text-xs text-slate-500 tabular-nums">${state.auditLogs.length} entries</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[660px]">
+              <thead>
+                <tr class="border-b border-slate-300 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <th class="py-3 pr-4 w-36">Time</th>
+                  <th class="py-3 px-4 w-24">Type</th>
+                  <th class="py-3 px-4 w-56">Action</th>
+                  <th class="py-3 pl-4">Details</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-xs">
+                ${state.auditLogs.map(l => `
+                  <tr class="hover:bg-dove transition">
+                    <td class="py-3 pr-4 text-slate-500 whitespace-nowrap tabular-nums">${formatTime(l.createdAt)}</td>
+                    <td class="py-3 px-4">
+                      <span class="uppercase font-semibold text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">${escapeHTML(l.type)}</span>
+                    </td>
+                    <td class="py-3 px-4 font-semibold text-navy">${escapeHTML(l.action)}</td>
+                    <td class="py-3 pl-4 text-slate-600 leading-relaxed">${escapeHTML(l.details)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function exportJsonBackup(triggerEl = null) {
+      if (triggerEl) {
+        const dd = triggerEl.closest('.nav-dropdown');
+        if (dd) dd.classList.remove('is-open');
+      }
+      try {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `public-debate-forum-tab-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('JSON backup exported.', 'success');
+      } catch (err) {
+        showToast('Could not export JSON backup.', 'error');
+      }
+    }
+
+    function handleImportJsonBackup(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed.settings || !Array.isArray(parsed.teams) || !Array.isArray(parsed.rounds)) {
+            showToast('Invalid JSON backup file.', 'error');
+            return;
+          }
+          createSnapshot('Safety Snapshot Before JSON Import');
+          state.settings = parsed.settings;
+          state.savedRooms = parsed.savedRooms || [];
+          state.teams = parsed.teams;
+          state.judges = parsed.judges || [];
+          state.rounds = parsed.rounds;
+          state.rooms = parsed.rooms || [];
+          state.ballots = parsed.ballots || [];
+          state.iaScores = parsed.iaScores || [];
+          addAuditLog('snapshot', 'JSON Backup Imported', `Restored database from "${file.name}".`);
+          saveState();
+          renderApp();
+          showToast('Restored from JSON backup!', 'success');
+        } catch (err) {
+          showToast('Failed to read JSON file.', 'error');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmResetDemoData() {
+      openConfirmModal({
+        title: 'Reset All Data to Demo State?',
+        message: 'This clears current data and restores the fresh Public Debate Forum demo dataset (Round 1 OPEN + Round 2 SILENT).',
+        confirmText: 'Reset Demo Data',
+        danger: true,
+        onConfirm: () => {
+          state = createInitialDemoState();
+          judgeSession = null;
+          adminChairSearch = '';
+          adminBallotRoundFilter = 'all';
+          drawRoundFilter = 'all';
+          saveState();
+          renderApp();
+          showToast('Demo data restored cleanly.', 'success');
+        }
+      });
+    }
+
+    /* =========================================================================
+     * 11. CUSTOM CONFIRMATION MODAL & TOASTS (ZERO NATIVE ALERT/CONFIRM)
+     * ========================================================================= */
+
+    function openConfirmModal({ title, message, confirmText = 'Confirm', danger = false, onConfirm }) {
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalMessage').textContent = message;
+      const btn = document.getElementById('confirmModalActionBtn');
+      btn.textContent = confirmText;
+      btn.className = danger
+        ? 'px-4 py-2 rounded-md bg-oppcrimson hover:bg-rose-800 text-white text-xs font-semibold transition'
+        : 'px-4 py-2 rounded-md bg-navy hover:bg-navy-light text-white text-xs font-semibold transition';
+
+      pendingConfirmFn = onConfirm;
+      btn.onclick = () => {
+        const cb = pendingConfirmFn;
+        closeConfirmModal();
+        if (typeof cb === 'function') cb();
+      };
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.add('hidden');
+      pendingConfirmFn = null;
+    }
+
+    function showToast(message, type = 'info') {
+      const wrap = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const styles = {
+        success: 'bg-navy text-white border-slate-700',
+        error: 'bg-oppcrimson text-white border-rose-800',
+        info: 'bg-slate-800 text-white border-slate-700'
+      };
+      el.className = `pointer-events-auto toast-anim px-4 py-3 rounded-md shadow-lg border text-xs font-medium flex items-center gap-2.5 ${styles[type] || styles.info}`;
+      el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${type === 'success' ? 'bg-ice' : 'bg-white'} shrink-0"></span><span>${escapeHTML(message)}</span>`;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3400);
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeOverrideModal();
+        closeRoomLinkModal();
+        closeDirectIaModal();
+        closeConfirmModal();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderApp();
+    });
+  </script>
+</body>
+</html>
